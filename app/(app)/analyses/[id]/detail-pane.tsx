@@ -21,6 +21,7 @@ type DetailPaneProps = Links & {
   analysisId: string;
   aiRoles: Readonly<Record<string, string>>;
   tracing: boolean;
+  onRevealFile: (path: string) => void;
   repository: string;
   adapter: string;
   routeCount: number;
@@ -351,7 +352,7 @@ function Tabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
 const NO_EXPLANATION: ExplanationEntry = { text: null, error: null, pending: false, freshness: null };
 
 export function DetailPane(props: DetailPaneProps) {
-  const { analysisId, aiRoles, tracing, repository, adapter, routeCount, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
+  const { analysisId, aiRoles, tracing, onRevealFile, repository, adapter, routeCount, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
   // Lives here rather than per selection, so the open tab survives changing it.
   const [tab, setTab] = useState<Tab>("structure");
   // Keyed by target for the same reason: coming back shows what was fetched.
@@ -368,9 +369,20 @@ export function DetailPane(props: DetailPaneProps) {
       }));
     patch({ pending: true, error: null });
     // In sequence: the text must not wait on GitHub, and actions queue anyway.
-    const result = await explain(analysisId, target);
-    patch(result.ok ? { text: result.text, pending: false } : { error: result.error, pending: false });
-    if (result.ok) patch({ freshness: await freshnessOf(analysisId, target) });
+    // The actions report their own failures, so a rejection here means the request itself failed.
+    try {
+      const result = await explain(analysisId, target);
+      patch(result.ok ? { text: result.text, pending: false } : { error: result.error, pending: false });
+      if (!result.ok) return;
+    } catch {
+      patch({ error: "The request failed. Try again.", pending: false });
+      return;
+    }
+    try {
+      patch({ freshness: await freshnessOf(analysisId, target) });
+    } catch {
+      patch({ freshness: { state: "unknown", reason: "the request failed" } });
+    }
   };
 
   const file = selected === null ? undefined : fileAt.get(selected);
@@ -408,7 +420,7 @@ export function DetailPane(props: DetailPaneProps) {
                 tracing={tracing}
                 isPath={isPath}
                 onExplain={() => void runExplain(selected)}
-                onSelectFile={onSelectFile}
+                onSelectFile={onRevealFile}
               />
             )}
           </div>

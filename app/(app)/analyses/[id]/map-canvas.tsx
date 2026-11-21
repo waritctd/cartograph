@@ -560,6 +560,11 @@ function Canvas({ analysisId, aiRoles, tracing, repository, adapter, files, edge
       analysisId={analysisId}
       aiRoles={aiRoles}
       tracing={tracing}
+      // Only explanation links leave the routes table, which stays open for its own clicks.
+      onRevealFile={(path) => {
+        setShowRoutes(false);
+        selectFile(path);
+      }}
       repository={repository}
       adapter={adapter}
       routeCount={routes.length}

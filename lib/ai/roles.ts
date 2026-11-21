@@ -33,15 +33,20 @@ const SCHEMA = {
 
 type Labelled = { path: string; role: string };
 
-/** Anything off the file list or the allowed roles is dropped, leaving that file unlabelled. */
+/**
+ * Anything off the file list or the allowed roles is dropped, leaving that file
+ * unlabelled. One label per path, because the count of labels is what reports a gap.
+ */
 function parseLabels(text: string, batch: ReadonlySet<string>): Labelled[] {
   const parsed: unknown = JSON.parse(text);
   if (typeof parsed !== "object" || parsed === null || !("roles" in parsed) || !Array.isArray(parsed.roles)) return [];
-  return parsed.roles.flatMap((entry: unknown) => {
-    if (typeof entry !== "object" || entry === null || !("path" in entry) || !("role" in entry)) return [];
+  const labels = new Map<string, string>();
+  for (const entry of parsed.roles as unknown[]) {
+    if (typeof entry !== "object" || entry === null || !("path" in entry) || !("role" in entry)) continue;
     const { path, role } = entry;
-    return typeof path === "string" && batch.has(path) && isAiRole(role) ? [{ path, role }] : [];
-  });
+    if (typeof path === "string" && batch.has(path) && isAiRole(role) && !labels.has(path)) labels.set(path, role);
+  }
+  return [...labels].map(([path, role]) => ({ path, role }));
 }
 
 async function describe(directory: string, path: string) {
