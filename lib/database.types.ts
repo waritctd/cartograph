@@ -1,4 +1,6 @@
 // Generated from the Cartograph Supabase schema. Regenerate after a migration.
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.18";
@@ -6,9 +8,9 @@ export type Database = {
   public: {
     Tables: {
       analyses: {
-        Row: { created_at: string; id: string; org_id: string; project_id: string; status: string };
-        Insert: { created_at?: string; id?: string; org_id: string; project_id: string; status?: string };
-        Update: { created_at?: string; id?: string; org_id?: string; project_id?: string; status?: string };
+        Row: { adapter: string | null; commit_sha: string | null; coverage: Json | null; created_at: string; id: string; message: string | null; org_id: string; project_id: string; stage: string | null; status: string; updated_at: string };
+        Insert: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id: string; project_id: string; stage?: string | null; status?: string; updated_at?: string };
+        Update: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id?: string; project_id?: string; stage?: string | null; status?: string; updated_at?: string };
         Relationships: [
           {
             foreignKeyName: "analyses_org_id_fkey";
@@ -27,9 +29,9 @@ export type Database = {
         ];
       };
       edges: {
-        Row: { analysis_id: string; id: string; kind: string; org_id: string; source_file_id: string; target_file_id: string };
-        Insert: { analysis_id: string; id?: string; kind: string; org_id: string; source_file_id: string; target_file_id: string };
-        Update: { analysis_id?: string; id?: string; kind?: string; org_id?: string; source_file_id?: string; target_file_id?: string };
+        Row: { analysis_id: string; id: string; kinds: string[]; org_id: string; source_file_id: string; target_file_id: string; type_only: boolean };
+        Insert: { analysis_id: string; id?: string; kinds: string[]; org_id: string; source_file_id: string; target_file_id: string; type_only: boolean };
+        Update: { analysis_id?: string; id?: string; kinds?: string[]; org_id?: string; source_file_id?: string; target_file_id?: string; type_only?: boolean };
         Relationships: [
           {
             foreignKeyName: "edges_org_id_analysis_id_source_file_id_fkey";
@@ -97,9 +99,9 @@ export type Database = {
         ];
       };
       files: {
-        Row: { analysis_id: string; id: string; org_id: string; path: string };
-        Insert: { analysis_id: string; id?: string; org_id: string; path: string };
-        Update: { analysis_id?: string; id?: string; org_id?: string; path?: string };
+        Row: { analysis_id: string; fan_in: number; fan_out: number; id: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Insert: { analysis_id: string; fan_in: number; fan_out: number; id?: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Update: { analysis_id?: string; fan_in?: number; fan_out?: number; id?: string; lines?: number; module?: string; org_id?: string; path?: string; sha256?: string };
         Relationships: [
           {
             foreignKeyName: "files_org_id_analysis_id_fkey";
@@ -181,7 +183,12 @@ export type Database = {
       };
     };
     Views: { [_ in never]: never };
-    Functions: { [_ in never]: never };
+    Functions: {
+      store_analysis: {
+        Args: { p_analysis_id: string; p_commit_sha: string; p_result: Json };
+        Returns: undefined;
+      };
+    };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };

@@ -480,7 +480,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
     <ActionsContext value={actions}>
     <HoverContext value={hoverValue}>
     <MatchingContext value={matching}>
-    <main aria-label="Dependency map" className="min-h-0 min-w-0 bg-background">
+    <section aria-label="Dependency map" className="min-h-0 min-w-0 bg-background">
       <div ref={container} className="size-full">
         <ReactFlow
           nodes={nodes}
@@ -501,7 +501,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
           onPaneClick={() => setSelected(null)}
         />
       </div>
-    </main>
+    </section>
     </MatchingContext>
     </HoverContext>
     </ActionsContext>
