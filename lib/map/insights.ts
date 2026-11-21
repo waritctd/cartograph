@@ -1,4 +1,5 @@
 import type { Edge, ParsedFile } from "../../parser/result.ts";
+import { ENTRY_ROLES } from "./taxonomy.ts";
 import type { FileNeighbours } from "./details.ts";
 
 export type Direction = keyof FileNeighbours;
@@ -155,8 +156,10 @@ const byPath = (a: ParsedFile, b: ParsedFile) => (a.path < b.path ? -1 : a.path 
 export function findInsights(files: readonly ParsedFile[], edges: readonly Edge[]): Insights {
   const fence = unusualFanIn(files);
   return {
-    // A role means something other than an import reaches this file.
-    unimported: files.filter((file) => file.fanIn === 0 && file.role === null).sort(byPath),
+    // An entry role means something other than an import reaches this file.
+    unimported: files
+      .filter((file) => file.fanIn === 0 && (file.role === null || !ENTRY_ROLES.has(file.role)))
+      .sort(byPath),
     mostImported: files
       .filter((file) => file.fanIn > fence)
       .sort((a, b) => b.fanIn - a.fanIn || byPath(a, b)),

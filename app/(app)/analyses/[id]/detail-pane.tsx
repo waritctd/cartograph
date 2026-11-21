@@ -18,6 +18,7 @@ type Links = {
 type DetailPaneProps = Links & {
   repository: string;
   adapter: string;
+  routeCount: number;
   files: ParsedFile[];
   edges: Edge[];
   fileAt: ReadonlyMap<string, ParsedFile>;
@@ -112,12 +113,14 @@ function Kind({ category }: { category: Category }) {
 function Summary({
   repository,
   adapter,
+  routeCount,
   files,
   edges,
   links,
 }: {
   repository: string;
   adapter: string;
+  routeCount: number;
   files: ParsedFile[];
   edges: Edge[];
   links: Links;
@@ -134,8 +137,7 @@ function Summary({
             ["Framework", adapter === "none" ? "None detected" : adapter],
             ["Files", summary.fileCount],
             ["Imports", summary.importCount],
-            // The parser has no route extraction yet, and a zero would claim it looked.
-            ["Routes", "Not detected"],
+            ["Routes", routeCount],
             ["No convention identified", summary.unidentifiedCount],
           ]}
         />
@@ -339,7 +341,7 @@ function Tabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
 }
 
 export function DetailPane(props: DetailPaneProps) {
-  const { repository, adapter, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
+  const { repository, adapter, routeCount, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
   // Lives here rather than per selection, so the open tab survives changing it.
   const [tab, setTab] = useState<Tab>("structure");
   const neighbours = useMemo(() => neighboursOf(files, edges), [files, edges]);
@@ -362,7 +364,7 @@ export function DetailPane(props: DetailPaneProps) {
   return (
     <aside aria-label="Details" className="flex min-h-0 flex-col border-l border-border bg-surface">
       {selected === null || structure === null ? (
-        <Summary repository={repository} adapter={adapter} files={files} edges={edges} links={links} />
+        <Summary repository={repository} adapter={adapter} routeCount={routeCount} files={files} edges={edges} links={links} />
       ) : (
         <>
           <h2 title={selected} className="flex min-h-8 shrink-0 items-center border-b border-border px-3 py-1 font-mono text-[11px] font-medium break-all">

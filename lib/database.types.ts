@@ -78,9 +78,9 @@ export type Database = {
         ];
       };
       file_roles: {
-        Row: { analysis_id: string; file_id: string; id: string; org_id: string; role: string; source: string };
-        Insert: { analysis_id: string; file_id: string; id?: string; org_id: string; role: string; source: string };
-        Update: { analysis_id?: string; file_id?: string; id?: string; org_id?: string; role?: string; source?: string };
+        Row: { analysis_id: string; file_id: string; id: string; org_id: string; role: string; source: string; units: number };
+        Insert: { analysis_id: string; file_id: string; id?: string; org_id: string; role: string; source: string; units?: number };
+        Update: { analysis_id?: string; file_id?: string; id?: string; org_id?: string; role?: string; source?: string; units?: number };
         Relationships: [
           {
             foreignKeyName: "file_roles_org_id_analysis_id_file_id_fkey";

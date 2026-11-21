@@ -22,7 +22,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { categoriesOf, fileType } from "@/lib/map/categories";
+import { railOf } from "@/lib/map/categories";
 import { foldModules } from "@/lib/map/fold";
 import {
   abovePort,
@@ -39,8 +39,9 @@ import {
   type Focus,
   type ViewNode,
 } from "@/lib/map/view";
-import type { Edge, ParsedFile } from "@/parser/result";
+import type { Edge, ParsedFile, Route } from "@/parser/result";
 import { DetailPane } from "./detail-pane";
+import { RoutesTable } from "./routes-table";
 
 type MapNodeData = { node: ViewNode; focus: Focus | null };
 type FolderFlowNode = FlowNode<MapNodeData, "folder">;
@@ -306,9 +307,9 @@ function fitted(bounds: Bounds, width: number, height: number, maxZoom: number) 
   };
 }
 
-type MapCanvasProps = { repository: string; adapter: string; files: ParsedFile[]; edges: Edge[] };
+type MapCanvasProps = { repository: string; adapter: string; files: ParsedFile[]; edges: Edge[]; routes: Route[] };
 
-function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
+function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
   const { getViewport, setViewport } = useReactFlow<FolderFlowNode | PanelFlowNode>();
   const container = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
@@ -316,17 +317,18 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [category, setCategory] = useState<string | null>(null);
+  const [showRoutes, setShowRoutes] = useState(false);
 
-  const categories = useMemo(() => categoriesOf(files), [files]);
+  const rail = useMemo(() => railOf(adapter, files), [adapter, files]);
   const folding = useMemo(() => foldModules(files), [files]);
   const matching = useMemo<Matching>(() => {
-    if (category === null) return null;
-    const paths = new Set(files.filter((file) => fileType(file.path) === category).map((file) => file.path));
+    const paths = rail.find(({ name }) => name === category)?.paths;
+    if (!paths) return null;
     const perFolder = new Map(
       folding.modules.map((module) => [module.id, module.files.filter((path) => paths.has(path)).length]),
     );
     return { paths, perFolder };
-  }, [category, files, folding]);
+  }, [category, rail, folding]);
   const fileAt = useMemo(() => new Map(files.map((file) => [file.path, file])), [files]);
   const folderFiles = useMemo(
     () => new Map(folding.modules.map((module) => [module.id, module.files])),
@@ -459,7 +461,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
     <aside aria-label="File categories" className="min-h-0 overflow-y-auto border-r border-border bg-surface">
       <h2 className="flex h-8 items-center border-b border-border px-3 font-medium">Categories</h2>
       <ul className="py-1">
-        {categories.map(({ name, count, colour }) => (
+        {rail.map(({ name, count }) => (
           <li key={name}>
             <button
               type="button"
@@ -469,8 +471,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
                 category === name ? "bg-background outline outline-1 -outline-offset-1 outline-accent" : "hover:bg-background"
               }`}
             >
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-[1px]" style={{ background: colour }} />
-              <span className="min-w-0 flex-1 truncate font-mono text-[11px]">{name}</span>
+              <span className="min-w-0 flex-1 truncate text-[11px]">{name}</span>
               <span className="font-mono text-[11px] text-muted tabular-nums">{count}</span>
             </button>
           </li>
@@ -480,8 +481,31 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
     <ActionsContext value={actions}>
     <HoverContext value={hoverValue}>
     <MatchingContext value={matching}>
-    <section aria-label="Dependency map" className="min-h-0 min-w-0 bg-background">
-      <div ref={container} className="size-full">
+    <section aria-label="Dependency map" className="flex min-h-0 min-w-0 flex-col bg-background">
+      <div role="tablist" aria-label="Centre view" className="flex h-7 shrink-0 border-b border-border px-1">
+        {[
+          { label: "Map", active: !showRoutes, routesView: false },
+          { label: `Routes ${routes.length}`, active: showRoutes, routesView: true },
+        ].map(({ label, active, routesView }) => (
+          <button
+            key={label}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => setShowRoutes(routesView)}
+            className={`px-2 text-[11px] ${active ? "font-medium text-foreground" : "text-muted"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {/* The table covers the map rather than replacing it, so the map keeps its viewport. */}
+      <div ref={container} className="relative min-h-0 flex-1">
+        {showRoutes && (
+          <div className="absolute inset-0 z-10 overflow-y-auto bg-background">
+            <RoutesTable routes={routes} onSelectFile={selectFile} />
+          </div>
+        )}
         <ReactFlow
           nodes={nodes}
           edges={flowEdges}
@@ -508,6 +532,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
     <DetailPane
       repository={repository}
       adapter={adapter}
+      routeCount={routes.length}
       files={files}
       edges={edges}
       fileAt={fileAt}

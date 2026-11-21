@@ -17,7 +17,7 @@ async function Explorer({ id, repository }: { id: string; repository: string }) 
       <CoverageBanner coverage={graph.coverage} />
       {/* Column widths are fixed so later phases fill the shell without moving it. */}
       <div className="grid min-h-0 flex-1 grid-cols-[176px_minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] overflow-hidden">
-        <MapCanvas repository={repository} adapter={graph.adapter} files={graph.files} edges={graph.edges} />
+        <MapCanvas repository={repository} adapter={graph.adapter} files={graph.files} edges={graph.edges} routes={graph.routes} />
       </div>
     </>
   );

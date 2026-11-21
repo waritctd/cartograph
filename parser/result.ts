@@ -36,6 +36,8 @@ export type ParsedFile = {
   fanOut: number;
   /** What the adapter recognised this file as. Null when it has no opinion. */
   role: string | null;
+  /** How many of that role the file holds. Zero exactly when role is null. */
+  roleUnits: number;
 };
 
 export type Edge = {
@@ -45,6 +47,9 @@ export type Edge = {
   /** True only when every import behind this edge is type-only. */
   typeOnly: boolean;
 };
+
+/** Exists only when the method and the full pattern were both read from syntax. */
+export type Route = { method: string; path: string; file: string };
 
 export type SkippedFile = { path: string; reason: SkipReason };
 
@@ -83,6 +88,7 @@ export type ParseResult = {
   adapter: string;
   files: ParsedFile[];
   edges: Edge[];
+  routes: Route[];
   coverage: Coverage;
 };
 
@@ -105,7 +111,8 @@ const isFile = (v: unknown): v is ParsedFile =>
   /^[0-9a-f]{64}$/.test(v.sha256) &&
   isCount(v.fanIn) &&
   isCount(v.fanOut) &&
-  (v.role === null || isString(v.role));
+  isCount(v.roleUnits) &&
+  (v.role === null ? v.roleUnits === 0 : isString(v.role) && v.roleUnits > 0);
 
 const isKind = (v: unknown): v is ImportKind => isOneOf(IMPORT_KINDS, v);
 
@@ -116,6 +123,9 @@ const isEdge = (v: unknown): v is Edge =>
   isListOf(v.kinds, isKind) &&
   v.kinds.length > 0 &&
   typeof v.typeOnly === "boolean";
+
+const isRoute = (v: unknown): v is Route =>
+  isRecord(v) && isString(v.method) && isString(v.path) && v.path.startsWith("/") && isString(v.file);
 
 const isSkipped = (v: unknown): v is SkippedFile =>
   isRecord(v) && isString(v.path) && isOneOf(SKIP_REASONS, v.reason);
@@ -166,6 +176,7 @@ export function isParseResult(v: unknown): v is ParseResult {
     !isString(v.adapter) ||
     !isListOf(v.files, isFile) ||
     !isListOf(v.edges, isEdge) ||
+    !isListOf(v.routes, isRoute) ||
     !isCoverage(v.coverage)
   ) {
     return false;
@@ -174,6 +185,7 @@ export function isParseResult(v: unknown): v is ParseResult {
   return (
     paths.size === v.files.length &&
     v.files.length === v.coverage.filesParsed &&
-    v.edges.every((edge) => paths.has(edge.source) && paths.has(edge.target))
+    v.edges.every((edge) => paths.has(edge.source) && paths.has(edge.target)) &&
+    v.routes.every((route) => paths.has(route.file))
   );
 }
