@@ -12,8 +12,9 @@
   }
 }
 
-/* Surfaces and text stay greyscale. Blue is the only colour here, and it marks
-   selection and interaction. */
+/* Surfaces and text stay greyscale. Blue marks selection and interaction, green
+   is what flows into a file, amber is what flows out of it, and the kind hues
+   say what sort of file it is. */
 :root {
   color-scheme: light;
   --background: #fcfcfc;
@@ -23,6 +24,13 @@
   --border: #e0e0e0;
   --accent: #1f5fd6;
   --accent-foreground: #ffffff;
+  --incoming: #1a7f3c;
+  --outgoing: #a85f00;
+  --kind-1: #7a4fc9;
+  --kind-2: #c23f7c;
+  --kind-3: #11838f;
+  --kind-4: #85664a;
+  --kind-5: #6f7a1c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +43,13 @@
     --border: #2b2b2b;
     --accent: #78a6ff;
     --accent-foreground: #0c0c0c;
+    --incoming: #4cc777;
+    --outgoing: #eaa53b;
+    --kind-1: #b598f0;
+    --kind-2: #ef86b6;
+    --kind-3: #52c4d0;
+    --kind-4: #c4a586;
+    --kind-5: #bcc95a;
   }
 }
 
@@ -47,6 +62,13 @@
   --border: #2b2b2b;
   --accent: #78a6ff;
   --accent-foreground: #0c0c0c;
+  --incoming: #4cc777;
+  --outgoing: #eaa53b;
+  --kind-1: #b598f0;
+  --kind-2: #ef86b6;
+  --kind-3: #52c4d0;
+  --kind-4: #c4a586;
+  --kind-5: #bcc95a;
 }
 
 @theme inline {
@@ -57,6 +79,8 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-incoming: var(--incoming);
+  --color-outgoing: var(--outgoing);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
