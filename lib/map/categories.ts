@@ -1,4 +1,5 @@
 import type { ParsedFile } from "../../parser/result.ts";
+import { railFor } from "./taxonomy.ts";
 
 export type Category = { name: string; count: number; colour: string };
 
@@ -21,6 +22,25 @@ export function categoriesOf(files: readonly ParsedFile[]): Category[] {
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([name, count], index) => ({ name, count, colour: HUES[index] ?? NO_HUE }))
     .sort((a, b) => b.count - a.count);
+}
+
+export type RailEntry = { name: string; count: number; paths: ReadonlySet<string> };
+
+/** Fixed taxonomy order. Empty categories are left out, and unmatched files stay visible as Other. */
+export function railOf(adapter: string, files: readonly ParsedFile[]): RailEntry[] {
+  const categories = railFor(adapter);
+  const named = new Set(categories.flatMap(({ roles }) => roles));
+  const entries = categories.map(({ name, roles }) => {
+    const inside = files.filter((file) => file.role !== null && roles.includes(file.role));
+    return {
+      name,
+      count: inside.reduce((sum, file) => sum + file.roleUnits, 0),
+      paths: new Set(inside.map((file) => file.path)),
+    };
+  });
+  const other = files.filter((file) => file.role === null || !named.has(file.role));
+  entries.push({ name: "Other", count: other.length, paths: new Set(other.map((file) => file.path)) });
+  return entries.filter((entry) => entry.count > 0);
 }
 
 /** Counts a subset, keeping the colours its types have across the whole repository. */

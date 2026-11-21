@@ -42,12 +42,12 @@ export async function getAnalysis(id: string) {
 /** Rebuilds the parser's output from stored rows, and refuses a graph that doesn't add up. */
 export async function getAnalysisGraph(id: string): Promise<ParseResult> {
   const db = createSupabaseServerClient();
-  const [{ data: analysis }, fileRows, edgeRows] = await Promise.all([
+  const [{ data: analysis }, fileRows, edgeRows, routeRows] = await Promise.all([
     db.from("analyses").select("adapter, coverage").eq("id", id).single().throwOnError(),
     readAll(async (after) => {
       const { data } = await db
         .from("files")
-        .select("id, path, module, lines, sha256, fan_in, fan_out, file_roles(role)")
+        .select("id, path, module, lines, sha256, fan_in, fan_out, file_roles(role, units)")
         .eq("analysis_id", id)
         .gt("id", after)
         .order("id")
@@ -59,6 +59,17 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
       const { data } = await db
         .from("edges")
         .select("id, source_file_id, target_file_id, kinds, type_only")
+        .eq("analysis_id", id)
+        .gt("id", after)
+        .order("id")
+        .limit(PAGE_SIZE)
+        .throwOnError();
+      return data;
+    }),
+    readAll(async (after) => {
+      const { data } = await db
+        .from("routes")
+        .select("id, method, path, file_id")
         .eq("analysis_id", id)
         .gt("id", after)
         .order("id")
@@ -82,6 +93,7 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
         fanIn: file.fan_in,
         fanOut: file.fan_out,
         role: file.file_roles?.role ?? null,
+        roleUnits: file.file_roles?.units ?? 0,
       }))
       .sort((a, b) => compare(a.path, b.path)),
     edges: edgeRows
@@ -92,6 +104,12 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
         typeOnly: edge.type_only,
       }))
       .sort((a, b) => compare(a.source ?? "", b.source ?? "") || compare(a.target ?? "", b.target ?? "")),
+    routes: routeRows
+      .map((route) => ({ method: route.method, path: route.path, file: pathOf.get(route.file_id) }))
+      .sort(
+        (a, b) =>
+          compare(a.path, b.path) || compare(a.method, b.method) || compare(a.file ?? "", b.file ?? ""),
+      ),
   };
   if (!isParseResult(result)) throw new Error(`Stored graph for analysis ${id} does not match the parser contract`);
   return result;

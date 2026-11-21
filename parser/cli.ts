@@ -10,7 +10,7 @@ function groupBy<T>(items: readonly T[], key: (item: T) => string) {
   return [...groups].sort((a, b) => b[1].length - a[1].length);
 }
 
-function print({ adapter, files, edges, coverage }: ParseResult) {
+function print({ adapter, files, edges, routes, coverage }: ParseResult) {
   const modules = new Set(files.map((file) => file.module));
   console.log(`adapter   ${adapter}`);
   console.log(
@@ -18,6 +18,12 @@ function print({ adapter, files, edges, coverage }: ParseResult) {
   );
   console.log(`modules   ${modules.size}`);
   console.log(`edges     ${edges.length}`);
+  console.log(`routes    ${routes.length}`);
+  for (const route of routes) console.log(`  ${route.method.padEnd(8)}${route.path}  ${route.file}`);
+  console.log("roles");
+  for (const [role, items] of groupBy(files, (file) => file.role ?? "(none)")) {
+    console.log(`  ${role}: ${items.length} files, ${items.reduce((sum, file) => sum + file.roleUnits, 0)} units`);
+  }
 
   console.log("\nimports       seen  resolved  external  excluded  unresolved");
   for (const kind of IMPORT_KINDS) {

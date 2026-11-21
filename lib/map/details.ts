@@ -1,7 +1,7 @@
 import type { Edge, ParsedFile } from "../../parser/result.ts";
 
 const MOST_DEPENDED_ON = 10;
-const TEST_FILE = /\.(test|spec)\.[^./]+$/;
+const TEST_FILE = /\.(test|spec|e2e-spec)\.[^./]+$/;
 
 export type FileNeighbours = { imports: string[]; importedBy: string[] };
 

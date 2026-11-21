@@ -2,10 +2,11 @@ import { createHash } from "node:crypto";
 import { readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { ts } from "ts-morph";
-import { detectAdapter } from "./adapter.ts";
+import { detectAdapter } from "./adapters/index.ts";
 import { compare, computeFan, dedupeEdges, type RawEdge } from "./graph.ts";
 import { createResolver } from "./resolve.ts";
 import type {
+  ConfigProblem,
   ExcludedReason,
   ImportKind,
   ImportTally,
@@ -23,7 +24,14 @@ type FoundImport = {
   literal: boolean;
 };
 
-type ReadFile = { path: string; lines: number; sha256: string; imports: FoundImport[] };
+type ReadFile = {
+  path: string;
+  lines: number;
+  sha256: string;
+  imports: FoundImport[];
+  role: string | null;
+  roleUnits: number;
+};
 
 /** Pass a walk of the same directory to report file selection as its own step. */
 export function parseRepository(directory: string, existingWalk?: Walk): ParseResult {
@@ -31,6 +39,9 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
   const walk = existingWalk ?? walkRepository(root);
   const skipped: SkippedFile[] = [...walk.skipped];
   const read: ReadFile[] = [];
+  const adapterProblems: ConfigProblem[] = [];
+  // Detected first so each syntax tree is inspected once and then released.
+  const adapter = detectAdapter(root, walk.manifests, walk.sources, adapterProblems);
 
   for (const path of walk.sources) {
     let content: Buffer;
@@ -45,11 +56,15 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
       continue;
     }
     const text = content.toString("utf8");
+    const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+    const classified = adapter.inspect(path, source);
     read.push({
       path,
       lines: countLines(text),
       sha256: createHash("sha256").update(content).digest("hex"),
-      imports: extractImports(path, text),
+      imports: extractImports(source),
+      role: classified?.role ?? null,
+      roleUnits: classified?.units ?? 0,
     });
   }
 
@@ -61,13 +76,6 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
     manifests: walk.manifests,
   });
   // The resolver reads some of the same manifests, so a broken one is reported once.
-  const adapterProblems: typeof problems = [];
-  const adapter = detectAdapter(
-    root,
-    walk.manifests,
-    new Set(read.map((file) => file.path)),
-    adapterProblems,
-  );
   for (const problem of adapterProblems) {
     if (!problems.some(({ path }) => path === problem.path)) problems.push(problem);
   }
@@ -116,17 +124,19 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
     version: 1,
     adapter: adapter.name,
     files: read
-      .map(({ path, lines, sha256 }) => ({
+      .map(({ path, lines, sha256, role, roleUnits }) => ({
         path,
         module: moduleOf(path),
         lines,
         sha256,
         fanIn: fan.get(path)?.fanIn ?? 0,
         fanOut: fan.get(path)?.fanOut ?? 0,
-        role: adapter.classify(path),
+        role,
+        roleUnits,
       }))
       .sort((a, b) => compare(a.path, b.path)),
     edges,
+    routes: adapter.routes(),
     coverage: {
       filesFound: read.length + skipped.length,
       filesParsed: read.length,
@@ -143,8 +153,7 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
   };
 }
 
-function extractImports(path: string, text: string): FoundImport[] {
-  const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+function extractImports(source: ts.SourceFile): FoundImport[] {
   const found: FoundImport[] = [];
   const add = (node: ts.Node, specifier: ts.Node, kind: ImportKind, typeOnly: boolean) => {
     const literal = ts.isStringLiteralLike(specifier);
