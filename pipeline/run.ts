@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,12 +52,14 @@ export async function submitRepository(orgId: string, repo: RepoRef) {
   return { id: existing.id, created: false };
 }
 
-/** Atomically takes the run. False when a live run already holds it; a stale one can be taken over. */
+/** Atomically takes the run and returns its token. Null when a live run holds it; a stale one can be taken over. */
 export async function claimAnalysis(analysisId: string) {
   const staleBefore = new Date(Date.now() - STALE_AFTER_MS).toISOString();
+  const runId = randomUUID();
   const { data } = await createPipelineClient()
     .from("analyses")
     .update({
+      run_id: runId,
       status: "running",
       stage: "fetching",
       message: "Downloading repository",
@@ -66,22 +69,26 @@ export async function claimAnalysis(analysisId: string) {
     .or(`status.neq.running,updated_at.lt."${staleBefore}"`)
     .select("id")
     .throwOnError();
-  return data.length > 0;
+  return data.length > 0 ? runId : null;
 }
 
 /** Call after claimAnalysis. Any failure is written to the row rather than thrown. */
-export async function executeAnalysis(analysisId: string) {
+export async function executeAnalysis(analysisId: string, runId: string) {
   const db = createPipelineClient();
   let stage: Stage = "fetching";
   let directory: string | undefined;
 
   const advance = async (next: Stage, message: string) => {
     stage = next;
-    await db
+    const { data } = await db
       .from("analyses")
       .update({ stage: next, message, updated_at: new Date().toISOString() })
       .eq("id", analysisId)
+      .eq("run_id", runId)
+      .select("id")
       .throwOnError();
+    // Stops the work. The failure write below is fenced too, so it changes nothing.
+    if (data.length === 0) throw new Error("This run was replaced by a newer one");
   };
 
   try {
@@ -103,7 +110,7 @@ export async function executeAnalysis(analysisId: string) {
 
     await advance("storing", `Storing ${result.files.length} files and ${result.edges.length} edges`);
     await db
-      .rpc("store_analysis", { p_analysis_id: analysisId, p_commit_sha: commitSha, p_result: result })
+      .rpc("store_analysis", { p_analysis_id: analysisId, p_run_id: runId, p_commit_sha: commitSha, p_result: result })
       .throwOnError();
   } catch (error) {
     await db
@@ -115,6 +122,7 @@ export async function executeAnalysis(analysisId: string) {
         updated_at: new Date().toISOString(),
       })
       .eq("id", analysisId)
+      .eq("run_id", runId)
       .throwOnError();
   } finally {
     if (directory) await rm(directory, { recursive: true, force: true });

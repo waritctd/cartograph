@@ -42,13 +42,18 @@ export function useProgress(analysisId: string, initial: Progress) {
   const current =
     live && Date.parse(live.updatedAt) >= Date.parse(initial.updatedAt) ? live : initial;
   const unfinished = isUnfinished(current.status);
+  const unfinishedRef = useRef(unfinished);
 
   useEffect(() => {
     getTokenRef.current = () => getToken();
   }, [getToken]);
 
   useEffect(() => {
-    if (!unfinished) return;
+    unfinishedRef.current = unfinished;
+  }, [unfinished]);
+
+  // Stays joined after a run ends, so a re-run from another tab reaches this row.
+  useEffect(() => {
     return joinProgressChannel(getBrowserClient(() => getTokenRef.current()), analysisId, {
       onProgress: (next) => {
         setLive(next);
@@ -57,11 +62,12 @@ export function useProgress(analysisId: string, initial: Progress) {
       onJoined: () => {
         setDisconnected(false);
         // One read after joining covers any stage that moved before the socket was up.
-        router.refresh();
+        // Finished rows skip it, or a dashboard would refresh once per row on load.
+        if (unfinishedRef.current) router.refresh();
       },
       onLost: () => setDisconnected(true),
     });
-  }, [analysisId, unfinished, router]);
+  }, [analysisId, router]);
 
   useEffect(() => {
     if (!unfinished) return;

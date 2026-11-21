@@ -46,6 +46,8 @@ export type ViewEdge = {
   targetKey: string;
   targetPort: string;
   internal: boolean;
+  /** The real imports this line stands for, as a file or a folded folder at each end. */
+  ends: [string, string][];
 };
 
 export type Bounds = { x: number; y: number; width: number; height: number };
@@ -71,8 +73,7 @@ function shortestLabels(paths: readonly string[]): Map<string, string> {
   const labelOf = (path: string) => (parts.get(path) ?? []).slice(-(taken.get(path) ?? 1)).join("/");
 
   for (;;) {
-    const groups = new Map<string, string[]>();
-    for (const path of paths) groups.set(labelOf(path), [...(groups.get(labelOf(path)) ?? []), path]);
+    const groups = Map.groupBy(paths, (path) => labelOf(path));
     const growing = [...groups.values()]
       .filter((group) => group.length > 1)
       .flat()
@@ -219,13 +220,13 @@ export function windowView(
 
   const endpoint = (path: string, module: string) => {
     const node = nodeAt.get(module);
-    if (!node?.open) return { key: module, port: module };
+    if (!node?.open) return { key: module, port: module, end: module };
     const slot = (indexAt.get(path) ?? 0) - node.offset;
-    if (slot >= 0 && slot < MAX_ROWS) return { key: path, port: slotPort(module, slot) };
+    if (slot >= 0 && slot < MAX_ROWS) return { key: path, port: slotPort(module, slot), end: path };
     const port = slot < 0 ? abovePort(module) : belowPort(module);
     // A selected file keeps its own edges while scrolled out of view, drawn
     // from the line that says it's above or below.
-    return { key: path === selected ? path : port, port };
+    return { key: path === selected ? path : port, port, end: path };
   };
 
   const viewEdges = new Map<string, ViewEdge>();
@@ -237,7 +238,11 @@ export function windowView(
     const to = endpoint(target, targetNode);
     if (from.port === to.port) continue;
     const id = `${from.key}->${to.key}`;
-    if (viewEdges.has(id)) continue;
+    const existing = viewEdges.get(id);
+    if (existing) {
+      existing.ends.push([from.end, to.end]);
+      continue;
+    }
     viewEdges.set(id, {
       id,
       sourceNode,
@@ -247,6 +252,7 @@ export function windowView(
       targetKey: to.key,
       targetPort: to.port,
       internal: sourceNode === targetNode,
+      ends: [[from.end, to.end]],
     });
   }
 

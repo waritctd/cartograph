@@ -86,13 +86,15 @@ function controllerRoutes(source: ts.SourceFile) {
       if (!ts.isMethodDeclaration(member)) continue;
       const onMethod = decoratorsOf(member, names);
       if (onMethod.some(({ name }) => name === "Version")) continue;
-      for (const { name, args } of onMethod) {
-        const method = VERBS.get(name);
-        const handlers = method && args.length <= 1 ? literalPaths(args[0]) : null;
-        if (!method || !handlers) continue;
-        for (const prefix of prefixes) {
-          for (const handler of handlers) patterns.push({ method, controller: prefix, handler });
-        }
+      // Stacked mapping decorators overwrite one another, so only one would be real.
+      const mappings = onMethod.filter(({ name }) => VERBS.has(name));
+      if (mappings.length !== 1) continue;
+      const [{ name, args }] = mappings;
+      const method = VERBS.get(name);
+      const handlers = method && args.length <= 1 ? literalPaths(args[0]) : null;
+      if (!method || !handlers) continue;
+      for (const prefix of prefixes) {
+        for (const handler of handlers) patterns.push({ method, controller: prefix, handler });
       }
     }
   }
@@ -100,6 +102,36 @@ function controllerRoutes(source: ts.SourceFile) {
 }
 
 type Bootstrap = { prefixes: (string | null)[]; factories: number; rewritten: boolean };
+
+function runsConditionally(call: ts.CallExpression) {
+  if (call.questionDotToken || (ts.isPropertyAccessExpression(call.expression) && call.expression.questionDotToken)) {
+    return true;
+  }
+  for (let at: ts.Node = call; at.parent; at = at.parent) {
+    const parent = at.parent;
+    if (
+      ts.isIfStatement(parent) ||
+      ts.isConditionalExpression(parent) ||
+      ts.isCaseOrDefaultClause(parent) ||
+      ts.isIterationStatement(parent, false) ||
+      ts.isCatchClause(parent)
+    ) {
+      return true;
+    }
+    if (
+      ts.isBinaryExpression(parent) &&
+      parent.right === at &&
+      [
+        ts.SyntaxKind.AmpersandAmpersandToken,
+        ts.SyntaxKind.BarBarToken,
+        ts.SyntaxKind.QuestionQuestionToken,
+      ].includes(parent.operatorToken.kind)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function readBootstrap(node: ts.Node, into: Bootstrap) {
   if (ts.isIdentifier(node) && node.text === "RouterModule") into.rewritten = true;
@@ -111,7 +143,8 @@ function readBootstrap(node: ts.Node, into: Bootstrap) {
     }
     if (name.text === "setGlobalPrefix") {
       const [prefix] = node.arguments;
-      into.prefixes.push(node.arguments.length === 1 && ts.isStringLiteralLike(prefix) ? prefix.text : null);
+      const exact = node.arguments.length === 1 && ts.isStringLiteralLike(prefix) && !runsConditionally(node);
+      into.prefixes.push(exact ? prefix.text : null);
     }
   }
   ts.forEachChild(node, (child) => readBootstrap(child, into));

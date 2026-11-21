@@ -4,6 +4,7 @@ import { compare } from "../graph.ts";
 import { conditionTargets, field, readJson } from "../resolve.ts";
 import type { ConfigProblem, Route } from "../result.ts";
 import type { Classified, FrameworkDefinition } from "./framework.ts";
+import { express } from "./express.ts";
 import { nestjs } from "./nestjs.ts";
 import { nextjs } from "./nextjs.ts";
 import { react } from "./react.ts";
@@ -16,7 +17,8 @@ export type FrameworkAdapter = {
 };
 
 // First match wins. React is last because every Next.js app depends on it too.
-const DETECTION_ORDER: readonly FrameworkDefinition[] = [nextjs, nestjs, react];
+// Express follows the frameworks that can run on top of it.
+const DETECTION_ORDER: readonly FrameworkDefinition[] = [nextjs, nestjs, express, react];
 
 const TEST_FILE = /(?:\.(?:test|spec|e2e-spec)\.[^./]+$|(?:^|\/)__tests__\/)/;
 const CONFIG_FILE = /(?:^|\/)[^/]*\.config\.[^./]+$/;
@@ -30,6 +32,23 @@ function sourceCandidates(target: string): string[] {
   const unbuilt = target.replace(BUILD_OUTPUT, "src/");
   const stem = unbuilt.replace(/\.[^./]+$/, "");
   return [target, unbuilt, ...SOURCE_EXTENSIONS.map((extension) => `${stem}${extension}`)];
+}
+
+// Node lets an export wildcard span folders. Manifests are untrusted, so literals
+// are matched in order: a regex of adjacent wildcards can backtrack without end.
+function matchesWildcard(path: string, pattern: string) {
+  const [first, ...rest] = pattern.split("*");
+  const last = rest.pop() ?? "";
+  if (!path.startsWith(first) || !path.endsWith(last)) return false;
+  const end = path.length - last.length;
+  let at = first.length;
+  for (const literal of rest) {
+    // Searching from one past `at` keeps every wildcard non-empty.
+    const found = path.indexOf(literal, at + 1);
+    if (found === -1 || found + literal.length > end) return false;
+    at = found + literal.length;
+  }
+  return at < end;
 }
 
 function declaredEntries(manifest: unknown, directory: string, sources: ReadonlySet<string>) {
@@ -46,9 +65,7 @@ function declaredEntries(manifest: unknown, directory: string, sources: Readonly
         if (sources.has(path)) entries.add(path);
         continue;
       }
-      const escaped = path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".+"); // Node lets an export wildcard span folders.
-      const pattern = new RegExp(`^${escaped}$`);
-      for (const file of sources) if (pattern.test(file)) entries.add(file);
+      for (const file of sources) if (matchesWildcard(file, path)) entries.add(file);
     }
   }
   return entries;

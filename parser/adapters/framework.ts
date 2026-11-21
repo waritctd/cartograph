@@ -1,4 +1,4 @@
-import type { ts } from "ts-morph";
+import { ts } from "ts-morph";
 import type { Route } from "../result.ts";
 
 /** `units` is how many of this role the file holds. Most roles are one per file. */
@@ -15,6 +15,12 @@ export type FrameworkDefinition = {
   dependency: string;
   create(directories: readonly string[], sources: readonly string[]): Framework;
 };
+
+/** Every name a declaration introduces, including through destructuring. */
+export function bindingNames(name: ts.BindingName): string[] {
+  if (ts.isIdentifier(name)) return [name.text];
+  return name.elements.flatMap((element) => (ts.isBindingElement(element) ? bindingNames(element.name) : []));
+}
 
 export const prefixOf = (directory: string) => (directory === "." ? "" : `${directory}/`);
 

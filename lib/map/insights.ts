@@ -101,7 +101,8 @@ function loopGroups(paths: readonly string[], next: ReadonlyMap<string, string[]
         group.push(member);
         if (member === frame.path) break;
       }
-      if (group.length > 1) groups.push(group.sort());
+      // One file is a loop only when it imports itself.
+      if (group.length > 1 || next.get(frame.path)?.includes(frame.path)) groups.push(group.sort());
     }
   }
   return groups;
@@ -119,8 +120,8 @@ function shortestWalk(group: readonly string[], next: ReadonlyMap<string, string
       if (!members.has(child)) continue;
       if (child === start) {
         const walk = [path];
-        while (walk[0] !== start) walk.unshift(cameFrom.get(walk[0]) ?? start);
-        return walk;
+        while (walk[walk.length - 1] !== start) walk.push(cameFrom.get(walk[walk.length - 1]) ?? start);
+        return walk.reverse();
       }
       if (cameFrom.has(child)) continue;
       cameFrom.set(child, path);

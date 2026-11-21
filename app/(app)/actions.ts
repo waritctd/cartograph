@@ -22,13 +22,15 @@ export async function startAnalysis(_previous: StartState, form: FormData): Prom
   }
 
   const { id, created } = await submitRepository(orgId, repo);
-  if (created && (await claimAnalysis(id))) after(() => executeAnalysis(id));
+  const runId = created ? await claimAnalysis(id) : null;
+  if (runId) after(() => executeAnalysis(id, runId));
   redirect(`/analyses/${id}`);
 }
 
 export async function rerunAnalysis(id: string) {
   // The pipeline client bypasses policies, so this read is the access check.
   if (!(await getAnalysis(id))) throw new Error("Analysis not found");
-  if (await claimAnalysis(id)) after(() => executeAnalysis(id));
+  const runId = await claimAnalysis(id);
+  if (runId) after(() => executeAnalysis(id, runId));
   redirect(`/analyses/${id}`);
 }

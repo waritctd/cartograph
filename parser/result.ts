@@ -1,6 +1,6 @@
 // The output contract. Everything built after the parser reads this shape.
 
-export const IMPORT_KINDS = ["import", "reexport", "dynamic"] as const;
+export const IMPORT_KINDS = ["import", "reexport", "dynamic", "require"] as const;
 export type ImportKind = (typeof IMPORT_KINDS)[number];
 
 export const SKIP_REASONS = [
@@ -23,6 +23,8 @@ export const UNRESOLVED_REASONS = [
   "subpath-import-not-found",
   "escapes-repository",
   "non-literal-dynamic-import",
+  "non-literal-require",
+  "create-require-base",
 ] as const;
 export type UnresolvedReason = (typeof UNRESOLVED_REASONS)[number];
 
@@ -38,6 +40,8 @@ export type ParsedFile = {
   role: string | null;
   /** How many of that role the file holds. Zero exactly when role is null. */
   roleUnits: number;
+  /** Names read from `exports.x` and `module.exports = { x }`. A bare `module.exports = fn` has none. */
+  commonjsExports: string[];
 };
 
 export type Edge = {
@@ -112,6 +116,7 @@ const isFile = (v: unknown): v is ParsedFile =>
   isCount(v.fanIn) &&
   isCount(v.fanOut) &&
   isCount(v.roleUnits) &&
+  isListOf(v.commonjsExports, isString) &&
   (v.role === null ? v.roleUnits === 0 : isString(v.role) && v.roleUnits > 0);
 
 const isKind = (v: unknown): v is ImportKind => isOneOf(IMPORT_KINDS, v);
@@ -167,6 +172,15 @@ const isCoverage = (v: unknown): v is Coverage => {
     isListOf(v.configProblems, isProblem)
   );
 };
+
+/** Analyses stored before `require` was a kind have no tally for it, and saw none. */
+export function withRequireTally(coverage: unknown): unknown {
+  if (!isRecord(coverage) || !isRecord(coverage.imports) || coverage.imports.require !== undefined) {
+    return coverage;
+  }
+  const require: ImportTally = { seen: 0, resolved: 0, external: 0, excluded: 0, unresolved: 0 };
+  return { ...coverage, imports: { ...coverage.imports, require } };
+}
 
 /** Checks shape and the invariants: counts add up, every edge joins two real nodes. */
 export function isParseResult(v: unknown): v is ParseResult {

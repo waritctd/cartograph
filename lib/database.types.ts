@@ -8,9 +8,9 @@ export type Database = {
   public: {
     Tables: {
       analyses: {
-        Row: { adapter: string | null; commit_sha: string | null; coverage: Json | null; created_at: string; id: string; message: string | null; org_id: string; project_id: string; stage: string | null; status: string; updated_at: string };
-        Insert: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id: string; project_id: string; stage?: string | null; status?: string; updated_at?: string };
-        Update: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id?: string; project_id?: string; stage?: string | null; status?: string; updated_at?: string };
+        Row: { adapter: string | null; commit_sha: string | null; coverage: Json | null; created_at: string; id: string; message: string | null; org_id: string; project_id: string; run_id: string | null; stage: string | null; status: string; updated_at: string };
+        Insert: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id: string; project_id: string; run_id?: string | null; stage?: string | null; status?: string; updated_at?: string };
+        Update: { adapter?: string | null; commit_sha?: string | null; coverage?: Json | null; created_at?: string; id?: string; message?: string | null; org_id?: string; project_id?: string; run_id?: string | null; stage?: string | null; status?: string; updated_at?: string };
         Relationships: [
           {
             foreignKeyName: "analyses_org_id_fkey";
@@ -99,9 +99,9 @@ export type Database = {
         ];
       };
       files: {
-        Row: { analysis_id: string; fan_in: number; fan_out: number; id: string; lines: number; module: string; org_id: string; path: string; sha256: string };
-        Insert: { analysis_id: string; fan_in: number; fan_out: number; id?: string; lines: number; module: string; org_id: string; path: string; sha256: string };
-        Update: { analysis_id?: string; fan_in?: number; fan_out?: number; id?: string; lines?: number; module?: string; org_id?: string; path?: string; sha256?: string };
+        Row: { analysis_id: string; commonjs_exports: string[]; fan_in: number; fan_out: number; id: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Insert: { analysis_id: string; commonjs_exports?: string[]; fan_in: number; fan_out: number; id?: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Update: { analysis_id?: string; commonjs_exports?: string[]; fan_in?: number; fan_out?: number; id?: string; lines?: number; module?: string; org_id?: string; path?: string; sha256?: string };
         Relationships: [
           {
             foreignKeyName: "files_org_id_analysis_id_fkey";
@@ -184,8 +184,12 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      get_analysis_graph: {
+        Args: { p_analysis_id: string };
+        Returns: Json;
+      };
       store_analysis: {
-        Args: { p_analysis_id: string; p_commit_sha: string; p_result: Json };
+        Args: { p_analysis_id: string; p_run_id: string; p_commit_sha: string; p_result: Json };
         Returns: undefined;
       };
     };

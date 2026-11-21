@@ -290,6 +290,11 @@ function PanelNode({ data: { node, focus } }: NodeProps<PanelFlowNode>) {
 
 const nodeTypes = { folder: FolderNode, panel: PanelNode };
 
+const MAP_TAB = "centre-tab-map";
+const ROUTES_TAB = "centre-tab-routes";
+const MAP_PANEL = "centre-panel-map";
+const ROUTES_PANEL = "centre-panel-routes";
+
 // Open and closed are different React Flow ids so a panel mounts fresh and its
 // row handles are measured, rather than reusing the folded node's handle bounds.
 const flowId = (id: string, open: ReadonlySet<string>) => (open.has(id) ? `panel:${id}` : id);
@@ -429,14 +434,15 @@ function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
     const ordered = [...view.edges].sort(
       (a, b) => Number(focus?.edges.has(a.id) ?? false) - Number(focus?.edges.has(b.id) ?? false),
     );
-    // An edge key is a file, a folded folder, or an above/below line.
+    // An above/below line stands for several imports, and stays lit if any one matches.
     const inCategory = (key: string) =>
       matching === null || matching.paths.has(key) || (matching.perFolder.get(key) ?? 0) > 0;
     return ordered.flatMap((edge) => {
       const direction = focus?.edges.get(edge.id);
       // Lines inside one panel would wrap around it, so only a selection shows them.
       if (edge.internal && !direction) return [];
-      const dimOpacity = focus || !inCategory(edge.sourceKey) || !inCategory(edge.targetKey) ? 0.06 : 0.4;
+      const matches = edge.ends.some(([source, target]) => inCategory(source) && inCategory(target));
+      const dimOpacity = focus || !matches ? 0.06 : 0.4;
       return [
         {
           id: edge.id,
@@ -484,15 +490,25 @@ function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
     <section aria-label="Dependency map" className="flex min-h-0 min-w-0 flex-col bg-background">
       <div role="tablist" aria-label="Centre view" className="flex h-7 shrink-0 border-b border-border px-1">
         {[
-          { label: "Map", active: !showRoutes, routesView: false },
-          { label: `Routes ${routes.length}`, active: showRoutes, routesView: true },
-        ].map(({ label, active, routesView }) => (
+          { id: MAP_TAB, panel: MAP_PANEL, label: "Map", active: !showRoutes, routesView: false },
+          { id: ROUTES_TAB, panel: ROUTES_PANEL, label: `Routes ${routes.length}`, active: showRoutes, routesView: true },
+        ].map(({ id, panel, label, active, routesView }) => (
           <button
-            key={label}
+            key={id}
+            id={id}
             type="button"
             role="tab"
             aria-selected={active}
+            aria-controls={panel}
+            tabIndex={active ? 0 : -1}
             onClick={() => setShowRoutes(routesView)}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              setShowRoutes(!routesView);
+              const other = event.currentTarget.nextElementSibling ?? event.currentTarget.previousElementSibling;
+              if (other instanceof HTMLElement) other.focus();
+            }}
             className={`px-2 text-[11px] ${active ? "font-medium text-foreground" : "text-muted"}`}
           >
             {label}
@@ -502,10 +518,11 @@ function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
       {/* The table covers the map rather than replacing it, so the map keeps its viewport. */}
       <div ref={container} className="relative min-h-0 flex-1">
         {showRoutes && (
-          <div className="absolute inset-0 z-10 overflow-y-auto bg-background">
+          <div id={ROUTES_PANEL} role="tabpanel" aria-labelledby={ROUTES_TAB} className="absolute inset-0 z-10 overflow-y-auto bg-background">
             <RoutesTable routes={routes} onSelectFile={selectFile} />
           </div>
         )}
+        <div id={MAP_PANEL} role="tabpanel" aria-labelledby={MAP_TAB} inert={showRoutes} className="absolute inset-0">
         <ReactFlow
           nodes={nodes}
           edges={flowEdges}
@@ -524,6 +541,7 @@ function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
           }}
           onPaneClick={() => setSelected(null)}
         />
+        </div>
       </div>
     </section>
     </MatchingContext>

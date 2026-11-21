@@ -14,9 +14,7 @@ export type CoverageSummary = {
 };
 
 function countBy<T>(items: readonly T[], key: (item: T) => string) {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
-  return [...groups].sort((a, b) => b[1].length - a[1].length);
+  return [...Map.groupBy(items, (item) => key(item))].sort((a, b) => b[1].length - a[1].length);
 }
 
 // Packages and deliberately excluded files aren't missing from the graph, so

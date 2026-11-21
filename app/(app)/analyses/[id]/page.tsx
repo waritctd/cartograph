@@ -15,10 +15,14 @@ async function Explorer({ id, repository }: { id: string; repository: string }) 
   return (
     <>
       <CoverageBanner coverage={graph.coverage} />
-      {/* Column widths are fixed so later phases fill the shell without moving it. */}
-      <div className="grid min-h-0 flex-1 grid-cols-[176px_minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] overflow-hidden">
-        <MapCanvas repository={repository} adapter={graph.adapter} files={graph.files} edges={graph.edges} routes={graph.routes} />
-      </div>
+      {graph.files.length === 0 ? (
+        <p className="px-3 py-2 text-muted">No source files were parsed, so there is nothing to map.</p>
+      ) : (
+        /* Column widths are fixed so later phases fill the shell without moving it. */
+        <div className="grid min-h-0 flex-1 grid-cols-[176px_minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] overflow-hidden">
+          <MapCanvas repository={repository} adapter={graph.adapter} files={graph.files} edges={graph.edges} routes={graph.routes} />
+        </div>
+      )}
     </>
   );
 }
