@@ -277,7 +277,7 @@ function exportTargets(exports: unknown, subpath: string): string[] {
   return [];
 }
 
-function conditionTargets(value: unknown): string[] {
+export function conditionTargets(value: unknown): string[] {
   if (typeof value === "string") return [value];
   if (Array.isArray(value)) return value.flatMap(conditionTargets);
   return entriesOf(value)
@@ -285,7 +285,7 @@ function conditionTargets(value: unknown): string[] {
     .flatMap(([, target]) => conditionTargets(target));
 }
 
-function readJson(path: string, label: string, problems: ConfigProblem[]): unknown {
+export function readJson(path: string, label: string, problems: ConfigProblem[]): unknown {
   if (!isFile(path)) return undefined;
   try {
     return JSON.parse(readFileSync(path, "utf8"));
@@ -295,7 +295,7 @@ function readJson(path: string, label: string, problems: ConfigProblem[]): unkno
   }
 }
 
-const field = (value: unknown, key: string) =>
+export const field = (value: unknown, key: string) =>
   entriesOf(value).find(([name]) => name === key)?.[1];
 
 const strings = (value: unknown) =>
