@@ -5,9 +5,7 @@ import { IMPORT_KINDS, isParseResult, type ParseResult } from "./result.ts";
 const USAGE = "usage: pnpm parse <directory> [--out result.json]\n       pnpm parse --read result.json";
 
 function groupBy<T>(items: readonly T[], key: (item: T) => string) {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
-  return [...groups].sort((a, b) => b[1].length - a[1].length);
+  return [...Map.groupBy(items, (item) => key(item))].sort((a, b) => b[1].length - a[1].length);
 }
 
 function print({ adapter, files, edges, routes, coverage }: ParseResult) {

@@ -1,6 +1,6 @@
 import { ts } from "ts-morph";
 import type { Route } from "../result.ts";
-import { locate, prefixOf, type Classified, type FrameworkDefinition } from "./framework.ts";
+import { bindingNames, locate, prefixOf, type Classified, type FrameworkDefinition } from "./framework.ts";
 import { reactRole } from "./react.ts";
 
 const APP_FILE = /^(page|layout|route|template|loading|error|global-error|not-found|default)\.[jt]sx?$/;
@@ -23,11 +23,6 @@ const isDefault = (node: ts.Node) => hasModifier(node, ts.SyntaxKind.DefaultKeyw
 const isAsync = (node: ts.Node) => hasModifier(node, ts.SyntaxKind.AsyncKeyword);
 const isAsyncFunction = (node: ts.Node | undefined) =>
   node !== undefined && (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) && isAsync(node);
-
-function bindingNames(name: ts.BindingName): string[] {
-  if (ts.isIdentifier(name)) return [name.text];
-  return name.elements.flatMap((element) => (ts.isBindingElement(element) ? bindingNames(element.name) : []));
-}
 
 /** `export *` is left out on purpose: its names can't be read from this file. */
 function exportedNames(source: ts.SourceFile) {
@@ -105,8 +100,19 @@ function countServerActions(source: ts.SourceFile) {
   return actions.size;
 }
 
+// A quoted name counts only as a key, so a value like `title: "i18n"` doesn't.
+const isRouteConfigKey = (node: ts.Node) => {
+  if (ts.isIdentifier(node)) return CONFIG_CHANGES_ROUTES.has(node.text);
+  if (!ts.isStringLiteralLike(node) || !CONFIG_CHANGES_ROUTES.has(node.text)) return false;
+  const { parent } = node;
+  return (
+    (ts.isPropertyAssignment(parent) && parent.name === node) ||
+    (ts.isElementAccessExpression(parent) && parent.argumentExpression === node)
+  );
+};
+
 const mentionsRouteConfig = (node: ts.Node): boolean =>
-  (ts.isIdentifier(node) && CONFIG_CHANGES_ROUTES.has(node.text)) ||
+  isRouteConfigKey(node) ||
   (ts.forEachChild(node, (child) => mentionsRouteConfig(child) || undefined) ?? false);
 
 type Reading = { role: string; patterns: { method: string; path: string }[] };

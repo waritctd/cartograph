@@ -24,6 +24,7 @@ export const UNRESOLVED_REASONS = [
   "escapes-repository",
   "non-literal-dynamic-import",
   "non-literal-require",
+  "create-require-base",
 ] as const;
 export type UnresolvedReason = (typeof UNRESOLVED_REASONS)[number];
 

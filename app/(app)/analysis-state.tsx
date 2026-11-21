@@ -12,7 +12,7 @@ export function AnalysisState({ id, initial }: { id: string; initial: Progress }
       ? progress.stage
       : progress.status;
   return (
-    <span className="flex items-center gap-1.5">
+    <span role="status" className="flex items-center gap-1.5">
       <StateGlyph state={progress.status} />
       {label}
     </span>
