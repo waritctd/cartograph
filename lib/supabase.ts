@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./database.types";
 
 // The Clerk session token is sent on every request so row-level policies can
 // read its claims. Clerk v2 tokens carry the organization at o.id (not
@@ -10,7 +11,7 @@ import { createClient } from "@supabase/supabase-js";
 // { data: null, error } rather than rejecting. Callers must check `error` or
 // use .throwOnError().
 export function createSupabaseServerClient() {
-  return createClient(
+  return createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {

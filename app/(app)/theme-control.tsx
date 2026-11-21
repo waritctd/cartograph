@@ -44,14 +44,14 @@ export function ThemeControl() {
   // Server snapshot is "system"; the client re-reads after hydration.
   const current = useSyncExternalStore(subscribe, read, () => "system");
   return (
-    <div role="group" aria-label="Theme" className="flex border border-border">
+    <div role="group" aria-label="Theme" className="flex rounded-sm border border-border bg-background text-[11px]">
       {modes.map((m) => (
         <button
           key={m}
           type="button"
           aria-pressed={current === m}
           onClick={() => set(m)}
-          className="px-1.5 py-0.5 aria-pressed:bg-foreground aria-pressed:text-background"
+          className="px-1.5 py-0.5 text-muted hover:text-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
         >
           {m}
         </button>

@@ -4,8 +4,9 @@ import { ThemeControl } from "./theme-control";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <header className="flex h-9 items-center gap-3 border-b border-border px-3 text-xs">
-        <span className="font-semibold">Cartograph</span>
+      <header className="flex h-10 shrink-0 items-center gap-3 border-b border-border bg-surface px-3 text-xs">
+        <span className="font-semibold tracking-tight">Cartograph</span>
+        <span aria-hidden="true" className="h-4 w-px bg-border" />
         <OrganizationSwitcher
           hidePersonal
           afterSelectOrganizationUrl="/"
@@ -17,7 +18,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <UserButton />
         </div>
       </header>
-      <main className="flex-1 p-3 text-xs">{children}</main>
+      <main className="min-w-0 flex-1 text-xs">{children}</main>
     </>
   );
 }
