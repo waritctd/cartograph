@@ -9,7 +9,7 @@
       "sha256": "93f505c1a3a77dcf36e60927058c0176fea4410aabc883b3ec7e510488ab651e",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/aws-lambda/src/conninfo.ts",
@@ -27,7 +27,7 @@
       "sha256": "f5e1e24e17e2538501a2247bd3a378b0a983a873e0e7a5924c59be69edf505b6",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/aws-lambda/src/handler.ts",
@@ -45,7 +45,7 @@
       "sha256": "300c914481102f7b1175ab3fd132efff0e8398e23667c20ff0d18f8c6b9c160c",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/aws-lambda/src/types.ts",
@@ -63,7 +63,7 @@
       "sha256": "d797877cd2d61e974639d6c975416865cdb7fb3173777641c742f80b6ed51db4",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/aws-lambda/test/mock.ts",
@@ -81,7 +81,7 @@
       "sha256": "aa807a7cd0d54720ba1b18a1502ff2d5a847bd5773fc3e78d20857e2eaaf3966",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/aws-lambda/test/stream-mock.ts",
@@ -99,7 +99,7 @@
       "sha256": "b47670b534f860af813935c97ef8b40e84e4481583c300b154bce52aef54d6ab",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/aws-lambda/vite.config.ts",
@@ -108,7 +108,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/bun/src/conninfo.test.ts",
@@ -117,7 +117,7 @@
       "sha256": "1b621ef466f8e957c114f0ba881e8cfe88c5a1da597f255cdc758965d688ceb4",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/bun/src/conninfo.ts",
@@ -135,7 +135,7 @@
       "sha256": "2edda72072bd46be8d78a9cd121dd1684af78bb6d57af84af537dce0480aeee0",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/bun/src/serve-static.ts",
@@ -153,7 +153,7 @@
       "sha256": "a9c7e82e54d97a6e8ff94ee2ccc60edf0ee6c74cca55bcf3082038c2658ad5b6",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/bun/src/server.ts",
@@ -180,7 +180,7 @@
       "sha256": "26385b306d1b98ac58d0320970adfe44ec31240fd914100b33024eafbc543d16",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/bun/src/websocket.ts",
@@ -198,7 +198,7 @@
       "sha256": "2e3478069b421984e9fe25ccac4378cebe936db4f3a5308c9b6ddc9b1cb20d97",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/bun/vite.config.ts",
@@ -207,7 +207,7 @@
       "sha256": "48188300ffa8a3da768980c7b84d47885a3c3e7980ce6a2a360a48a5f438c132",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/cloudflare-workers/src/conninfo.test.ts",
@@ -216,7 +216,7 @@
       "sha256": "1569b68251fc3b13c7fd5394990ce341d3be34dbfed09e077be9b735a5e2d27a",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/cloudflare-workers/src/conninfo.ts",
@@ -234,7 +234,7 @@
       "sha256": "c58164add2212c9b1b1056a705bd9301e92a89507411c9567a30ec1c3b230cde",
       "fanIn": 2,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/cloudflare-workers/src/serve-static-module.ts",
@@ -252,7 +252,7 @@
       "sha256": "e848f4e2f7b7b484dfe25ab9eabacb3fe7afcbda79894f07ed1ec5bf372119b2",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/cloudflare-workers/src/serve-static.ts",
@@ -270,7 +270,7 @@
       "sha256": "cf0a89258bf3f4f267fe3053aeb263e710b09d9461b956f18bec054ef9d95a0a",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/cloudflare-workers/src/utils.ts",
@@ -288,7 +288,7 @@
       "sha256": "13042618bbe8e75c2446ca3d31e76514c0805780066aaf356ce1af5424dc7eed",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/cloudflare-workers/src/websocket.ts",
@@ -306,7 +306,7 @@
       "sha256": "d53727655fbe861b90fc9faf6f62b834d5bb7fd195015748f27bccdaa4e53749",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/cloudflare-workers/test/worker.ts",
@@ -324,7 +324,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/deno/src/conninfo.test.ts",
@@ -333,7 +333,7 @@
       "sha256": "0a3184db29011ead88fafbdca12612ed9b28771f77037f019eedc7fa91b37095",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/deno/src/conninfo.ts",
@@ -351,7 +351,7 @@
       "sha256": "e0f5a615acbc82306c7f8658980f137150bae649e6ec55528240bb68981786f1",
       "fanIn": 2,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/deno/src/serve-static.ts",
@@ -378,7 +378,7 @@
       "sha256": "f9c2460fdfa2a310d96616f240f85c0a32fc295f59914404c092f56294eee2c3",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/deno/src/websocket.ts",
@@ -405,7 +405,7 @@
       "sha256": "f4115c67c0295801d2dde092882f0baa9eddccb9cf3b98cd40d4d5cc5016fc0b",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/deno/test/ssg.test.ts",
@@ -414,7 +414,7 @@
       "sha256": "442806c4ce2f54c1c8d9a5c7e90457d9d66a3b08785ddcfcfc8d68c1b502b338",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/deno/vite.config.ts",
@@ -423,7 +423,7 @@
       "sha256": "f993941a3955ca713b5e309965c3e348100c68bf816aeff76b2f9464a88d8dde",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/lambda-edge/src/conninfo.test.ts",
@@ -432,7 +432,7 @@
       "sha256": "a10064112e26ad8999ffee6190d061d5cc62595574d152e78aa11c1d7ad821bc",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/lambda-edge/src/conninfo.ts",
@@ -450,7 +450,7 @@
       "sha256": "73accd5ca328f4a02023aa444f26dd598f4a9dfbdcf9604d5aea8a5499168151",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/lambda-edge/src/handler.ts",
@@ -468,7 +468,7 @@
       "sha256": "6fa4c7f847e73fc90f31ff13b5d8599ea56a65d4df68489e4d56690f65ac4738",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/lambda-edge/test/index.test.ts",
@@ -477,7 +477,7 @@
       "sha256": "8f1c3f646bae49649c1223481fe2737977fedf6f8ced0990ca0679c7feafffef",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/lambda-edge/vite.config.ts",
@@ -486,7 +486,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/netlify/src/conninfo.test.ts",
@@ -495,7 +495,7 @@
       "sha256": "e087a602f93bf5c6ca46e0a3a87cd66e39c08251e5893ed84ab1bc2eb83abf4e",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/netlify/src/conninfo.ts",
@@ -522,7 +522,7 @@
       "sha256": "d6d9405164f1ff246285c7ffabacdee4b8a0ed21bb7fa8d7f344044b9f1e217a",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/netlify/src/mod.ts",
@@ -540,7 +540,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/service-worker/src/handler.test.ts",
@@ -549,7 +549,7 @@
       "sha256": "53e2fd8feee9a6deda5b91df80d29d6d866d3a8c58ddb254e71f7f2003569761",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/service-worker/src/handler.ts",
@@ -567,7 +567,7 @@
       "sha256": "6c98c74812d372bf846335bd3ab21f6d6d8052abc5ea48d551fd7dd54c991b20",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/service-worker/src/types.ts",
@@ -585,7 +585,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "adapters/vercel/src/conninfo.test.ts",
@@ -594,7 +594,7 @@
       "sha256": "eece6f54438b1ea91bdf63bdcd23f5469f1862ac79d25e54614cc98bbfba3ea8",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/vercel/src/conninfo.ts",
@@ -612,7 +612,7 @@
       "sha256": "d13010087e365f50579bbdbb157898c18dd2083db8659d80050f1fc07985ce07",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "adapters/vercel/src/handler.ts",
@@ -630,7 +630,7 @@
       "sha256": "db66cd66dd610a8d219777e3fae4b20aece88ab273468ab91698d1701431bb5b",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "adapters/vercel/vite.config.ts",
@@ -639,7 +639,7 @@
       "sha256": "bd1ca82706e6a69a77445437edda75dab17994677563badfb55025eb6c237878",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "benchmarks/fetch/bench.mts",
@@ -1116,7 +1116,7 @@
       "sha256": "81b03cb5798421b91914344a68d3e035be1f102e476d9476cd111251783b17ff",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/bun/index.test.tsx",
@@ -1125,7 +1125,7 @@
       "sha256": "eb2a0309222a2aa53ddf0881ae866cfaf1f6b759c2e37bcc0938d8f860a1f9ae",
       "fanIn": 0,
       "fanOut": 7,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/deno-jsx/jsx.test.tsx",
@@ -1134,7 +1134,7 @@
       "sha256": "517144d8bdf06891695fa3f9bde0d5a320802c7cc7e018a3fa648d44ff60bb5b",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/deno/hono.test.ts",
@@ -1143,7 +1143,7 @@
       "sha256": "2f0e354c4ff867c9ced51995ab93825eb602b1fa8bdb34f82d3865cb62720023",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/deno/middleware.test.tsx",
@@ -1152,7 +1152,7 @@
       "sha256": "61ab3e557ecb9c2a04e9a7a773088dafea6cdd0aee68aa4b9fc97c3be0567e8f",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/deno/stream.test.ts",
@@ -1161,7 +1161,7 @@
       "sha256": "379bb14635baf5343bbb405b92887e526abc19156f0c97f89c1b4c5008c72840",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/fastly/index.test.ts",
@@ -1170,7 +1170,7 @@
       "sha256": "31057ba34ffc5faa0532a72c13bd24d4aad1b8e0286224ece97ca3aa9fa9982e",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/fastly/vitest.config.ts",
@@ -1179,7 +1179,7 @@
       "sha256": "0dde78adec8e603c4b51c2c00dfef373159926a97ceeaf18f29bdc34de0f5ae1",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "runtime-tests/node/index.test.ts",
@@ -1188,7 +1188,7 @@
       "sha256": "976dccb76b5bd57f56644be968a4deb8995008372a1ccacd1f1ecff8e9be5ea4",
       "fanIn": 0,
       "fanOut": 7,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/node/vitest.config.ts",
@@ -1197,7 +1197,7 @@
       "sha256": "9af80f5b558080d3d5462bf2b411c2e460ffe27071341332ff74d80f3bb3ff52",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "runtime-tests/workerd/index.test.ts",
@@ -1206,7 +1206,7 @@
       "sha256": "484017487623f78a122e4da4265b36c5444070051d81bd591012345266556908",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "test"
     },
     {
       "path": "runtime-tests/workerd/index.ts",
@@ -1224,7 +1224,7 @@
       "sha256": "c2566367ab5748995a8ab26e0094335d090e23946cbce33717cfd00b878ddd1c",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "src/adapter/aws-lambda/conninfo.test.ts",
@@ -1233,7 +1233,7 @@
       "sha256": "d7ad9e7b45ae0ee100dad71ae58a9dfee5ad770a3850ad7c89741c129ba74330",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/aws-lambda/conninfo.ts",
@@ -1251,7 +1251,7 @@
       "sha256": "9fe23c4e17f0c058637fdc175e3a21abba7a7d86fa7b93d7dddc2dc2a25e0452",
       "fanIn": 0,
       "fanOut": 5,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/aws-lambda/handler.ts",
@@ -1269,7 +1269,7 @@
       "sha256": "f61ed6124a730d33ca0367bb7de25b627afdc3ef65d9a0a17bd087a50be66505",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/aws-lambda/types.ts",
@@ -1287,7 +1287,7 @@
       "sha256": "8e22fdfe4dbd8b3acbba42a12814c0d9a88b2389a353fc46c94f2876ef9b988b",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/bun/conninfo.ts",
@@ -1305,7 +1305,7 @@
       "sha256": "fd7d0778b26c76a41ca2b6a3536ed9154632f97a231b068874c47a32d2707d17",
       "fanIn": 0,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/bun/serve-static.ts",
@@ -1323,7 +1323,7 @@
       "sha256": "1f4b37eacfdf781894d6b1a4b6f7158282113741471fdccbf5047cfbbf333ab7",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/bun/server.ts",
@@ -1350,7 +1350,7 @@
       "sha256": "d374f71ab9ddf961034929fc635013735740ba0edbd785059a88e8b22eb1a1b8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/bun/websocket.ts",
@@ -1368,7 +1368,7 @@
       "sha256": "c41e4f22bdf7d81838fae30625532f3bc1ecf6ac5ccd0bd5eb65a9e3b24268ec",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-pages/conninfo.ts",
@@ -1386,7 +1386,7 @@
       "sha256": "764f07efa7e6993cbba40ffc36167f8bc9a9f5344be68eb97bdfc73d3e59bf64",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-pages/handler.ts",
@@ -1404,7 +1404,7 @@
       "sha256": "34b45d414fe845c9542eb9218f1f90c8226e671148ea1c8de16169fbc2f66bd8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/cloudflare-workers/conninfo.test.ts",
@@ -1413,7 +1413,7 @@
       "sha256": "38ff6b65f5e2bb494acab410567699ebde2e0816e5a337095104d749e6832ba8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-workers/conninfo.ts",
@@ -1431,7 +1431,7 @@
       "sha256": "d45a92780a6de652628efea6b35f1a4dbf60a599ae74ea8fe51ed10ce76e014b",
       "fanIn": 1,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/cloudflare-workers/serve-static-module.ts",
@@ -1449,7 +1449,7 @@
       "sha256": "5f8ecbd5c1f55c1ac2f60d3219f11e2295de69df8bfd2ebdd6b07557993fbc92",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-workers/serve-static.ts",
@@ -1467,7 +1467,7 @@
       "sha256": "cf0a89258bf3f4f267fe3053aeb263e710b09d9461b956f18bec054ef9d95a0a",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-workers/utils.ts",
@@ -1485,7 +1485,7 @@
       "sha256": "e30ef4fb490253a0c28c5c23d2513c98bb8cc352c5f1c41f75f9dd63e237da55",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/cloudflare-workers/websocket.ts",
@@ -1503,7 +1503,7 @@
       "sha256": "9d25d1070723b2387ad589c9877a7f64f9e3fb570aeef52f596b0b1f01dadd6d",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/deno/conninfo.ts",
@@ -1521,7 +1521,7 @@
       "sha256": "a25bfdbedd911d46ca99fce4fce18027fee6e25a33c72d4409d9b525e23435c2",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/deno/serve-static.ts",
@@ -1548,7 +1548,7 @@
       "sha256": "86f81533125a70f8958d3479b3ac96b54aae5699281a1b8455ffdcea07fcf55d",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/deno/websocket.ts",
@@ -1566,7 +1566,7 @@
       "sha256": "8032d69ceea53992e9c50de835924845fcbee453449a5e64674557d6c69bf442",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/lambda-edge/conninfo.ts",
@@ -1584,7 +1584,7 @@
       "sha256": "b7bfb9b4cb98e4704274dacc2c8b49e9aa4826dfd3009c8754fe166c61402dc9",
       "fanIn": 0,
       "fanOut": 5,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/lambda-edge/handler.ts",
@@ -1602,7 +1602,7 @@
       "sha256": "a38fae8ce306c26fbd1ea97bd1b6412ad2a416b20df3221e61d3eb1de76408ed",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/netlify/conninfo.test.ts",
@@ -1611,7 +1611,7 @@
       "sha256": "ae563c12743bb2fed1c6fee8c96584da397bbfe70197188c66fbdd9500910178",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/netlify/conninfo.ts",
@@ -1638,7 +1638,7 @@
       "sha256": "7e42adbebd866c9542825967c4a34d02bdc4873925b1d4996a13c7b85005797c",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/netlify/mod.ts",
@@ -1656,7 +1656,7 @@
       "sha256": "f9e7e8b0fb8caf9d61a66fce7357278c9fb25e91cb42da5d6a50fc881631997b",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/service-worker/handler.ts",
@@ -1674,7 +1674,7 @@
       "sha256": "b3d6cb0328e70d40a5a2f1a8ef258d782f5debc5ff9340f6522549a91226e1f5",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/adapter/service-worker/types.ts",
@@ -1692,7 +1692,7 @@
       "sha256": "8ab45b4a328d574ad574e89c00ce4254dbfeb7d77e8f1807b0a97fbf1439bc11",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/vercel/conninfo.ts",
@@ -1710,7 +1710,7 @@
       "sha256": "ee296808ad16dd9ae75088f9f4f3bd8454fc98b1049c1c216c6a016f58782a75",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/adapter/vercel/handler.ts",
@@ -1728,7 +1728,7 @@
       "sha256": "9ce200bde7e6283c88eb500923942dd8d6311d8614e6d31d71474e5ba848a9f3",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/client/client.test.ts",
@@ -1737,7 +1737,7 @@
       "sha256": "f1eafc91fbe3ed90e3e234dabd6f7929a962cfc6d3a1a549484f6d1a6351719b",
       "fanIn": 0,
       "fanOut": 7,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/client/client.ts",
@@ -1764,7 +1764,7 @@
       "sha256": "a9238fb010b9834c39f3350cfcec4cbc4941e363cee817d28182a5839c5a720d",
       "fanIn": 7,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/client/types.test.ts",
@@ -1773,7 +1773,7 @@
       "sha256": "df0f3f093593742d41e6783e4d01b6077c869e1d31f00381e32e62fc8be2e6f4",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/client/types.ts",
@@ -1791,7 +1791,7 @@
       "sha256": "d2740eb625fa670fb45fe96f9b89b061c475fb12e5affdfb73aa874531abc74b",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/client/utils.ts",
@@ -1809,7 +1809,7 @@
       "sha256": "ca3b03f22fd534f16df27665954af9d879a94cf4555dbc9e91f1e2706efb69d2",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/compose.ts",
@@ -1827,7 +1827,7 @@
       "sha256": "0ef1d8fa4f784f8a82541cb7eed5fb72795dcba7e159ccbb11a6753466bd1ae0",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/context.ts",
@@ -1845,7 +1845,7 @@
       "sha256": "981602441fa43eed6bb9df19390e1f48905b03ae4523e53715266eaf5de1c077",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/accepts/accepts.ts",
@@ -1863,7 +1863,7 @@
       "sha256": "ac74285321fa5b968c9088a7d4b5ecff840f1e5ab2c57844d7f292c862424ffa",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/adapter/index.test.ts",
@@ -1872,7 +1872,7 @@
       "sha256": "e6e1e20ac6b39daff1a4c9c53e7bda8589bd77ad759ea26b6826675498c0cccc",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/adapter/index.ts",
@@ -1881,7 +1881,7 @@
       "sha256": "9ce28b35da613603c58a532914fa11e5c09906966bdad2bf1882df1c403a6fd9",
       "fanIn": 7,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/conninfo/index.ts",
@@ -1890,7 +1890,7 @@
       "sha256": "ab18df9aed9e01983449b51e2ce78fa58cbd1c6eecfa86275a28768ca8f19760",
       "fanIn": 12,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/conninfo/types.ts",
@@ -1908,7 +1908,7 @@
       "sha256": "a0007557cf76befe12f8012bcd85cf1e8d8878c272032381a295cfa33dd06207",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/cookie/index.ts",
@@ -1917,7 +1917,7 @@
       "sha256": "04e1ca7069d34e4fb495da524e43f1ac809f78c836bbdb4f58dcdd2f482942e0",
       "fanIn": 10,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/css/common.case.test.tsx",
@@ -1926,7 +1926,7 @@
       "sha256": "441fbd23e0ff7921795cbbdd583c33df3e2dfc1cac602314121c848cf7e38815",
       "fanIn": 2,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/css/common.ts",
@@ -1944,7 +1944,7 @@
       "sha256": "187aa37a796575fd05a09092bdc97a614810453f99e8b896e8f427d8c8627a73",
       "fanIn": 0,
       "fanOut": 7,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/css/index.ts",
@@ -1953,7 +1953,7 @@
       "sha256": "3f6c243fe59ff841c1e98194daedf1af1c2a18ea8807d23eedf621ebeb4f2870",
       "fanIn": 4,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/dev/index.test.ts",
@@ -1962,7 +1962,7 @@
       "sha256": "fdadea6d33d16a85dbb6c9db516bdf0d515dad7cf25f3e7fd98ebb30318e16e3",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/dev/index.ts",
@@ -1971,7 +1971,7 @@
       "sha256": "9f6362b9f980a1c1fae0e424bfc08221224a1e60d8c8c739a9cc4a8cfe6265e8",
       "fanIn": 3,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/factory/index.test.ts",
@@ -1980,7 +1980,7 @@
       "sha256": "ace9f86d46093ea89807e26691c50fc94284760f1b1eefca993ed8596cda451f",
       "fanIn": 0,
       "fanOut": 8,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/factory/index.ts",
@@ -1989,7 +1989,7 @@
       "sha256": "4a5413d3ba5662a5acdbfca30868b8e8e0c40a70e902e62539e45813a060e9ca",
       "fanIn": 2,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/html/index.test.ts",
@@ -1998,7 +1998,7 @@
       "sha256": "4277bf3ab353e8ffb1be8891630d64102721cb6b1719e475ac20dbf61df33db8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/html/index.ts",
@@ -2007,7 +2007,7 @@
       "sha256": "53fd1ae2adc9ff5ad80a51589b7ee5833076cb2a23af132d44240f3480d2c256",
       "fanIn": 17,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/proxy/index.test.ts",
@@ -2016,7 +2016,7 @@
       "sha256": "3558dea1ffffdac509bb2ca61e55b380c1e20f7d5eb92c377008c7edbba0d4a6",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/proxy/index.ts",
@@ -2025,7 +2025,7 @@
       "sha256": "e8a97a9430fc4bc2da0eee1518ba98dba6461c5cb58357ee60b50dabd129523e",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/route/index.test.ts",
@@ -2034,7 +2034,7 @@
       "sha256": "fa348627d09ad6d0fc403c646dfb0c0b1a78a9754c2d6ec15c5e7f666393c8b4",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/route/index.ts",
@@ -2043,7 +2043,7 @@
       "sha256": "c22b82c396b263884322012a0dae95ffd78db46ec60ecffa3b4b3bb355214db4",
       "fanIn": 4,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/ssg/index.ts",
@@ -2052,7 +2052,7 @@
       "sha256": "0e82708f6dca7e90b27f9409a4f4d45844f4a6dfcb18a5a3d7e8856599cee712",
       "fanIn": 2,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/ssg/middleware.ts",
@@ -2070,7 +2070,7 @@
       "sha256": "a09b879895eed859282b30aae4da67d5b2484352dce7a3d9bc75ba3d9d20d619",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/ssg/plugins.ts",
@@ -2088,7 +2088,7 @@
       "sha256": "3863173bfe63bdc933ef09dc47700cf4a67d5d78acb013236a6712d1413e9317",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/ssg/ssg.ts",
@@ -2106,7 +2106,7 @@
       "sha256": "408efed2d5f75a1a586b3db8b3a8576afe78b9d5e92e092e34696036fb6dc7ca",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/ssg/utils.ts",
@@ -2124,7 +2124,7 @@
       "sha256": "c11172ad5e21ee16df68966477b93d4043ef552277b40d1457d8d86fb98ed621",
       "fanIn": 8,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/streaming/sse.test.tsx",
@@ -2133,7 +2133,7 @@
       "sha256": "f9dbd0817e70ec61f9aa8f67162ec6658363c6a4c1b5ab34ee4022f5f457275c",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/streaming/sse.ts",
@@ -2151,7 +2151,7 @@
       "sha256": "8696943aa19b31a9358c0e058e8a2db31c680e948428039526d06990a245d666",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/streaming/stream.ts",
@@ -2169,7 +2169,7 @@
       "sha256": "fd0840e2dcb9952ce79da1a876850c0fc83ba23a0e36c230868a2ac69847d035",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/streaming/text.ts",
@@ -2196,7 +2196,7 @@
       "sha256": "fd1cd3ed546f4f9bda646dee1f7875577e64ff465285eac27d2aeca311d29c1a",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/testing/index.ts",
@@ -2205,7 +2205,7 @@
       "sha256": "aa19c05e7192576b185ec0fda007ad8f0b9d9bf35663aa52626869c71507ce53",
       "fanIn": 2,
       "fanOut": 6,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/helper/websocket/index.test.ts",
@@ -2214,7 +2214,7 @@
       "sha256": "6413b3914fa2e07bcde7a71508fbff00adc1dcdab0e90b49b2326832c0375638",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/helper/websocket/index.ts",
@@ -2223,7 +2223,7 @@
       "sha256": "ee49c75d98db83faf15f9b3b9787435ad4fe40fc9ab25e37381776aa4cdff3bc",
       "fanIn": 4,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/hono-base.ts",
@@ -2232,7 +2232,7 @@
       "sha256": "d1f4b54f88a212226234bf9c7cd100740aa8f3f7683de6bece8c0c7fe4814b5b",
       "fanIn": 6,
       "fanOut": 8,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/hono.test.ts",
@@ -2241,7 +2241,7 @@
       "sha256": "26d87d49f27665dc5a468479692bdf9cd51bf309ddd13e0db2e337786064ef04",
       "fanIn": 0,
       "fanOut": 12,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/hono.ts",
@@ -2259,7 +2259,7 @@
       "sha256": "b0eeb813fa540cb9eaf105ceb4b80b1aebf2160a2f6987dfb586bf1255fdf615",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/http-exception.ts",
@@ -2268,7 +2268,7 @@
       "sha256": "a659cac4104a54b3c14927080f1c3eb43adefbefa8ebadf55de4404aac2917c5",
       "fanIn": 21,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/index.ts",
@@ -2277,7 +2277,7 @@
       "sha256": "7b6cf83beb39bc315f65824bd5720f93609e673d6959dff369d911effeb2167a",
       "fanIn": 13,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/base.test.tsx",
@@ -2286,7 +2286,7 @@
       "sha256": "d3e9cdb5cfa9e4dbda5c7c54c09b666f3e0290dbf23916e61fae27ae30883360",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/base.ts",
@@ -2304,7 +2304,7 @@
       "sha256": "75ae9c1cbaa2de471c584c9ccc75319ec0d23a4e962659d1312c537e2005e7ed",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/children.ts",
@@ -2322,7 +2322,7 @@
       "sha256": "266ad691b167506fc833411df83ae1eaef8ecb1c56622aa35950eba04f6b9310",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/components.ts",
@@ -2349,7 +2349,7 @@
       "sha256": "63273e07eccf92f01b0eaa6901edc51fcbcc321a0a3e6462569158c6d6ee754b",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/context.ts",
@@ -2367,7 +2367,7 @@
       "sha256": "502ea36f36010e77785ab94f2bc119d4aaed9bee9e92dba37e3a2fd9a03fa6fa",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/client.ts",
@@ -2376,7 +2376,7 @@
       "sha256": "ffdcc1e0f623b1c0205b3e66415722f71a9318deab3b31d5bdf748c939d7253f",
       "fanIn": 1,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/components.test.tsx",
@@ -2385,7 +2385,7 @@
       "sha256": "8278190bf1c4c86ab4c24e215d1c1ae0f114589ade26f47e210cbca5707d6872",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/components.ts",
@@ -2403,7 +2403,7 @@
       "sha256": "255ca386a564be7e5e7dda79da68d19b6a787e1f8df42e668e9331e4af09a5f3",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/context.ts",
@@ -2421,7 +2421,7 @@
       "sha256": "fff0f2638ea85177d6a2fd1b39b95c90c9c3ed848c9f169c8955fafa5bcfd187",
       "fanIn": 0,
       "fanOut": 5,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/css.ts",
@@ -2430,7 +2430,7 @@
       "sha256": "a5b6544adb2de1fa3c4ce1f2118adb9688ef0db35721c23a5872c2cafe8b1fa7",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/hooks/index.test.tsx",
@@ -2439,7 +2439,7 @@
       "sha256": "51df17d6318c7c86ed65936e155d761e525cd8e712348c603d4c7defc49ff9e8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/hooks/index.ts",
@@ -2457,7 +2457,7 @@
       "sha256": "3e299ecf8a2d0939948c3aa1b84e7eba0b206d534f2a5678fd1eff2103340320",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/index.ts",
@@ -2466,7 +2466,7 @@
       "sha256": "657fa90022565839ea39761e689cd08faf46f361c39dee1cff3c24fcb915b2b6",
       "fanIn": 9,
       "fanOut": 11,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/intrinsic-element/components.test.tsx",
@@ -2475,7 +2475,7 @@
       "sha256": "1ff12473df6e8746b2cc6b63096aa16a7f76e99a8a549ed838d3543a2d2b3aaf",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/intrinsic-element/components.ts",
@@ -2493,7 +2493,7 @@
       "sha256": "490c92646dd6489537ede8138499506da4fa7979ad8e0ada769c129a69176750",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/jsx-runtime.ts",
@@ -2502,7 +2502,7 @@
       "sha256": "a500005cb2986f29d0120894e7b473f1d44755b8a510901441da22e612c83a46",
       "fanIn": 3,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/render.ts",
@@ -2520,7 +2520,7 @@
       "sha256": "c2e90075fc17d3bdf374e461522b36d521b95ae8c573c04306a595743d44ca62",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/dom/server.ts",
@@ -2529,7 +2529,7 @@
       "sha256": "c3c8391f435bdd1069121d64b0146da1cd41762b73b25e050952b18b3042aa2f",
       "fanIn": 1,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/dom/utils.ts",
@@ -2547,7 +2547,7 @@
       "sha256": "7a77aecb08bb0a1f1c9455d3266067bbd3128634db51d58b7fb824495290954b",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/hooks/index.ts",
@@ -2565,7 +2565,7 @@
       "sha256": "98fc9e0a68a9797a0976d57e470083346171ac891be82c90eb39d71a8e2af2e4",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/index.test.tsx",
@@ -2574,7 +2574,7 @@
       "sha256": "3ebf654dd0c61ca16e3e5696e89102334bfa9d8f4ee4f16830d3ea2878bf0eb8",
       "fanIn": 0,
       "fanOut": 6,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/index.ts",
@@ -2583,7 +2583,7 @@
       "sha256": "5c1bbebe3086a51f5ea0f1089cb61479e3e0bdcb8c3f5c9d916d5668c01c250d",
       "fanIn": 20,
       "fanOut": 9,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/intrinsic-element/common.ts",
@@ -2601,7 +2601,7 @@
       "sha256": "c7eb6d0bfa14c554d9689cc7d594d47aea4bbf642c4ac7fd8e444e770def2926",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/intrinsic-element/components.ts",
@@ -2628,7 +2628,7 @@
       "sha256": "9a22767b31abe17dcab6111e2021550ef8a7dd3ea93b65b0a14f98dfe6b39ef6",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/jsx-runtime.test.tsx",
@@ -2637,7 +2637,7 @@
       "sha256": "4aa6589d80ec712def39fa8ba1d230f1f998acf13eba3c051de71db33b866856",
       "fanIn": 0,
       "fanOut": 6,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/jsx-runtime.ts",
@@ -2646,7 +2646,7 @@
       "sha256": "49f640f8a619f92758880e458e1c5a7a477c297d3dfabb236bfe1dadf8e2d52f",
       "fanIn": 1,
       "fanOut": 6,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/streaming.test.tsx",
@@ -2655,7 +2655,7 @@
       "sha256": "de1c5a589044aea8366d0e392cb1e0e18a01621dc91880eae03bce3fb5ee7276",
       "fanIn": 0,
       "fanOut": 6,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/streaming.ts",
@@ -2664,7 +2664,7 @@
       "sha256": "cd4a2eac052ac5da624b3b40b716561ca17d292d04d5217810f8ddb53b5cfd5e",
       "fanIn": 12,
       "fanOut": 9,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/jsx/types.ts",
@@ -2682,7 +2682,7 @@
       "sha256": "98645584e9756c829b071b40b19177a4d94198497c97d0fe8e97cc95f3db9159",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/jsx/utils.ts",
@@ -2700,7 +2700,7 @@
       "sha256": "30cc83c1492bd2a8785832e07694d3e20ecb3da35b1a43229f2fdcd8f453f1d9",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/basic-auth/index.ts",
@@ -2709,7 +2709,7 @@
       "sha256": "029bd2c85c15babb2f3959397a39516dd25fbe25b8107c4607e8735bdbe1601d",
       "fanIn": 5,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/bearer-auth/index.test.ts",
@@ -2718,7 +2718,7 @@
       "sha256": "da1bb74dbc81a039716f39949b836b51197bf3c093f2b8f18df009365fe599a2",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/bearer-auth/index.ts",
@@ -2727,7 +2727,7 @@
       "sha256": "7ab175922d25f59dff0d5af97bfb239a4e3269607a41cfc471cbde7cc1dd5213",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/body-limit/index.test.ts",
@@ -2736,7 +2736,7 @@
       "sha256": "9d6f12d8978fe0dbbc8e15a5e082516ea8f244c4195fd7bfcbe3f81cc3108da8",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/body-limit/index.ts",
@@ -2745,7 +2745,7 @@
       "sha256": "2f5837ccba8eea4a451a8725716f53412bb47ebc17d127013e81c3b0154e96c6",
       "fanIn": 3,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/cache/index.test.ts",
@@ -2754,7 +2754,7 @@
       "sha256": "285b8926a30ac68b930ee6aeb279c9fa055a521f967e9acb165f82d5d51fcb70",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/cache/index.ts",
@@ -2763,7 +2763,7 @@
       "sha256": "e351de922b26bc214203d21459d77383f615aea0fe059642bfb8d8478d9f938a",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/combine/index.test.ts",
@@ -2772,7 +2772,7 @@
       "sha256": "6877a08a43ecaab5d5c45c7413a22c93d340816a49a80312994fc46ac43aa3c0",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/combine/index.ts",
@@ -2781,7 +2781,7 @@
       "sha256": "68c19afca4f0868883f6a86d9f26578f207c8a4597d41de5fcdca6e2f5c8fb81",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/compress/index.test.ts",
@@ -2790,7 +2790,7 @@
       "sha256": "4af497a68d5b90a9387233064fd4e44866e35efd8502c604d16534310c200eca",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/compress/index.ts",
@@ -2799,7 +2799,7 @@
       "sha256": "0542e785be0a4ab7c0602c94541d28c563d2f45ad752d4b6a6a405dcf8b10d16",
       "fanIn": 2,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/context-storage/index.test.ts",
@@ -2808,7 +2808,7 @@
       "sha256": "2c246974d9da6f11e0e47f9e3f8eb339e00b25d50a3c0f4d6f98779f5a3520e4",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/context-storage/index.ts",
@@ -2817,7 +2817,7 @@
       "sha256": "f7ac028b4a02315bdf0d1f342272c96bba6bd1212ca50831f0dd60e31416c445",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/cors/index.test.ts",
@@ -2826,7 +2826,7 @@
       "sha256": "dbbf3b8893e1fbca2cd9f8471ed462c2828495f43feef01e20c23aea4ef8645c",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/cors/index.ts",
@@ -2835,7 +2835,7 @@
       "sha256": "8709bcca879c883525902892d9e5042737dc21ca96a052fc6eced78e7ce74428",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/csrf/index.test.ts",
@@ -2844,7 +2844,7 @@
       "sha256": "37a6ecc1bef0dde5a10109eae7d52e1d0f398306e6a2796aab0166b14213b217",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/csrf/index.ts",
@@ -2853,7 +2853,7 @@
       "sha256": "9cbd4b892a8e88514ad111f2b32eda5876d78aea3a2b5f2a690152a36a05ea32",
       "fanIn": 1,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/etag/digest.test.ts",
@@ -2862,7 +2862,7 @@
       "sha256": "e100e980156a016e008327dc720696c6bd38ad64e213736ceb60a9625d6eb3d0",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/etag/digest.ts",
@@ -2880,7 +2880,7 @@
       "sha256": "4ff5250c426585c42fbf24f0202e470dacd76940faeaffc8980997a100210825",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/etag/index.ts",
@@ -2889,7 +2889,7 @@
       "sha256": "cd34f4ddaf696e09b62ba70c8272fa8d11715d3d0d4fe768c4f9a7f7a8229447",
       "fanIn": 1,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/ip-restriction/index.test.ts",
@@ -2898,7 +2898,7 @@
       "sha256": "1fe85ef07fe65294582da7c2d3a255191d7e9b76b1188d22f4e0e1b1f12c7d92",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/ip-restriction/index.ts",
@@ -2907,7 +2907,7 @@
       "sha256": "2b68d88cd86843c6a09e299fc0408b3236832406d498c1c076990ef07584a9bc",
       "fanIn": 1,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/jsx-renderer/index.test.tsx",
@@ -2916,7 +2916,7 @@
       "sha256": "6573ce167ddf1daad84c1b5adb6d36eb5f4744ee14ad2cf6b3e17a0692d0ef63",
       "fanIn": 0,
       "fanOut": 5,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/jsx-renderer/index.ts",
@@ -2925,7 +2925,7 @@
       "sha256": "48b7028fc1aa2df0d0f53fa061e9832301232e36b57d52cda2055a5ba4a566ef",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/jwk/index.test.ts",
@@ -2934,7 +2934,7 @@
       "sha256": "78bb59cfac159cb36173f64852cc1e6a74601e175b88342f67e81e67eb0ffc91",
       "fanIn": 0,
       "fanOut": 10,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/jwk/index.ts",
@@ -2943,7 +2943,7 @@
       "sha256": "e5817028df93f8d811ec42f8288758da25b169b5789edc8800763b34fb767e2c",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/jwk/jwk.ts",
@@ -2961,7 +2961,7 @@
       "sha256": "244031640ed447b86ba66b7379d4e25b9c995ea333d14156411ba4cf57677cf0",
       "fanIn": 0,
       "fanOut": 7,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/jwt/index.ts",
@@ -2970,7 +2970,7 @@
       "sha256": "5f5aa69c627e38a7f694d17c4dcaf548d80c2bc13ba87dbf89b004f833777136",
       "fanIn": 5,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/jwt/jwt.ts",
@@ -2988,7 +2988,7 @@
       "sha256": "d9142998808316879406b463b8254d4b59cfe18452baaa9daacc58202eb99ba5",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/language/index.ts",
@@ -2997,7 +2997,7 @@
       "sha256": "9c156491878bbcdf2ad8769799df76e657672d60ea3fae1017bf97601d3bc02d",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/language/language.ts",
@@ -3015,7 +3015,7 @@
       "sha256": "4a30b05aaafc6fcb9d76cb7bd55c234fd7f54b336f15f71bf940db2407f74e8c",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/logger/index.ts",
@@ -3024,7 +3024,7 @@
       "sha256": "3222041e4f69119aa30d63a4efacc3e33eec2ebc7fb03f4caa41af113f343843",
       "fanIn": 2,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/method-not-allowed/index.test.ts",
@@ -3033,7 +3033,7 @@
       "sha256": "b9c79fb7c9da487a3bf6dbd144c17d14f62eead691e75beaa322261cba6d06d6",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/method-not-allowed/index.ts",
@@ -3042,7 +3042,7 @@
       "sha256": "c491219d636afe1778c1b803089be11b90ab2cf4ae2f4b940e0592874cc15a76",
       "fanIn": 1,
       "fanOut": 6,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/method-override/index.test.ts",
@@ -3051,7 +3051,7 @@
       "sha256": "4f8b083247d7b61d2a6311897475628ee6f69cc7579d9d879c064618a5467b49",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/method-override/index.ts",
@@ -3060,7 +3060,7 @@
       "sha256": "f8cf10b8318d317edeef0dac6f6b0325552926be7cc6976664eff7949e679b6e",
       "fanIn": 1,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/mount/index.test.ts",
@@ -3069,7 +3069,7 @@
       "sha256": "ab70942550d43be796daf92c46fc293e563ddda6ecf040916d3a14bc2c01bc12",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/mount/index.ts",
@@ -3078,7 +3078,7 @@
       "sha256": "fe1571f9410af76cc65ea4e8a37ccebb6d468da93415af26bc766202746ebef6",
       "fanIn": 2,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/powered-by/index.test.ts",
@@ -3087,7 +3087,7 @@
       "sha256": "d8a3bbd624275c33a6172a07f689df07992b6afef2bf552a20e42d2dd1c0c059",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/powered-by/index.ts",
@@ -3096,7 +3096,7 @@
       "sha256": "50c33d4adccc350d072c1e668c4a5d154fa4695ecaf6ba598d8c16816acb9624",
       "fanIn": 5,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/pretty-json/index.test.ts",
@@ -3105,7 +3105,7 @@
       "sha256": "f692b47a78d79cf0617dd513952a6133de0bc72b1582ebf57bdda6b41b630bd6",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/pretty-json/index.ts",
@@ -3114,7 +3114,7 @@
       "sha256": "c5e0fbda193a346debfd2b18cf6926a03b51997ea27794f47e3a925b2634e23f",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/request-id/index.test.ts",
@@ -3123,7 +3123,7 @@
       "sha256": "a062c6fb6888770274698472c887834afe6e21a7fe7d4a6a72321a28c68b2cb9",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/request-id/index.ts",
@@ -3132,7 +3132,7 @@
       "sha256": "6f0437a62881e502da3f96c4782ecbf5fb67ba7933480654fc02b6c9d5844462",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/request-id/request-id.ts",
@@ -3150,7 +3150,7 @@
       "sha256": "06b529e35cf1cae649dc358d0dbc780c0656086d26d01e02e990435a771bbe1c",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/secure-headers/index.ts",
@@ -3159,7 +3159,7 @@
       "sha256": "7c0e7e0b77db7a530712c5ef06223b218833019e16d81e40603d6247a1f75969",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/secure-headers/permissions-policy.ts",
@@ -3186,7 +3186,7 @@
       "sha256": "93347a8d6e194b3413513a9759022a03cd84b4a3dc9bb07badbb3630a99c75e3",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/serve-static/index.ts",
@@ -3195,7 +3195,7 @@
       "sha256": "02238d9ff7ce5c52dd8c5d6ba6f9c195ef4ffeeeb3e5bcc08da7b6f32209fc73",
       "fanIn": 4,
       "fanOut": 7,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/serve-static/path.test.ts",
@@ -3204,7 +3204,7 @@
       "sha256": "95a07b36f481a37172609509f1bba72f8266872aab57b567e20d634302ed004c",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/serve-static/path.ts",
@@ -3222,7 +3222,7 @@
       "sha256": "8471a681a3841f78bddeab8429345e0f347f834b4d129ff8dd99f2c5167caedf",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/timeout/index.ts",
@@ -3231,7 +3231,7 @@
       "sha256": "c12cedbd7070b14e520a3b2b7de078ccc403b481cd94f8f06e6f0c081fab8769",
       "fanIn": 1,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/timing/index.test.ts",
@@ -3240,7 +3240,7 @@
       "sha256": "b746b62c5f089c831dee04fff8c9d8da2dd7f141ddda00b879f62fdc58ae2a1f",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/timing/index.ts",
@@ -3249,7 +3249,7 @@
       "sha256": "01092eff681570af143cd2b1b81c66bf67fe81ee48ac8e1d3adcd8562934efb5",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/middleware/timing/timing.ts",
@@ -3267,7 +3267,7 @@
       "sha256": "f0882d343dd51b71b85b0c2134daebc2578a2c736e3c4128bb83065daf5b7e99",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/middleware/trailing-slash/index.ts",
@@ -3276,7 +3276,7 @@
       "sha256": "7d055d718fbe2f4160c4c55f2bc9421bdb48468e7b4c583df711da5de9a8bd01",
       "fanIn": 1,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/preset/quick.test.ts",
@@ -3285,7 +3285,7 @@
       "sha256": "0353cbe74e4fa808330e11c5dd15cd164c473dcb89598d137f33bd59627783f5",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/preset/quick.ts",
@@ -3294,7 +3294,7 @@
       "sha256": "5be0902db606b91920d2b4c771646d0a8d0010dda31320383a8d9e7f3e1e0cb1",
       "fanIn": 1,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/preset/tiny.test.ts",
@@ -3303,7 +3303,7 @@
       "sha256": "ccf0f721c44c6205aa44dee397b79544ff424f0c56ee9b304bc19aedff3d7226",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/preset/tiny.ts",
@@ -3312,7 +3312,7 @@
       "sha256": "0fff9e84b561bb2c905562186f0c986018308211deb0637448a1a9faadd7760b",
       "fanIn": 1,
       "fanOut": 3,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/request.test.ts",
@@ -3321,7 +3321,7 @@
       "sha256": "3533656eaaa61662192a34fe6eddce1cc1a7f637d8ae0bf0cb3d18226ed3db88",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/request.ts",
@@ -3330,7 +3330,7 @@
       "sha256": "4d5e800bdc87d068d5fcabf7f3f6c732a0169da0ce31b58c9b7682159b844222",
       "fanIn": 6,
       "fanOut": 8,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/request/constants.ts",
@@ -3348,7 +3348,7 @@
       "sha256": "5a6563fc3b21625f39de9e8b981840454920ef100048ab9e6344c01c1f9cdd98",
       "fanIn": 23,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/common.case.test.ts",
@@ -3357,7 +3357,7 @@
       "sha256": "349e899429b8b37b9028d8da6e6304db6c37b01767b7772a592bd674133dcd39",
       "fanIn": 6,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/linear-router/index.ts",
@@ -3366,7 +3366,7 @@
       "sha256": "088652d23191027a2c998e40e65f5c5e3f718e0642dfd3a5d968d34052430cd6",
       "fanIn": 2,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/linear-router/router.test.ts",
@@ -3375,7 +3375,7 @@
       "sha256": "21afc3b399e45e3da2022e7a305da88cf62bf84dde18c3076ca9d1338fa25d36",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/linear-router/router.ts",
@@ -3393,7 +3393,7 @@
       "sha256": "7744038cf51c652c953ac1707b12b4d568a17f94dc9658ab951648c246f3df41",
       "fanIn": 4,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/pattern-router/router.test.ts",
@@ -3402,7 +3402,7 @@
       "sha256": "9de959550fa4575e0b77435cadafa8f630899226d1a6269a16650da019b2d4e9",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/pattern-router/router.ts",
@@ -3420,7 +3420,7 @@
       "sha256": "5440531f9b59f931ad464f3937fde9d3fba83de228fcda86481d68916ad89288",
       "fanIn": 7,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/reg-exp-router/matcher.ts",
@@ -3447,7 +3447,7 @@
       "sha256": "43294624c3606b846cbaee9c4bfafdd99862eeb443f3038376ab444c160e446a",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/reg-exp-router/prepared-router.ts",
@@ -3465,7 +3465,7 @@
       "sha256": "9c7f77469351fa9bb22b985433210eade25801ed76ed6f65bc2b3369abb42679",
       "fanIn": 0,
       "fanOut": 3,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/reg-exp-router/router.ts",
@@ -3492,7 +3492,7 @@
       "sha256": "afd3d99b4d3ff879688e39dd16289f200029314aa08dbd77c29fab826b1b5f8d",
       "fanIn": 3,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/smart-router/router.test.ts",
@@ -3501,7 +3501,7 @@
       "sha256": "f65fb3a6a5892d31fd2098381aa50cc4182091aad27f595e99497d91e301086b",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/smart-router/router.ts",
@@ -3519,7 +3519,7 @@
       "sha256": "3f488afb102600253b00f8ea9f031da6188ec10ab774dcb4ccb15a411254b1fc",
       "fanIn": 9,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/router/trie-router/node.test.ts",
@@ -3528,7 +3528,7 @@
       "sha256": "628caac92bef06326c6fbe1fb6f60541613f35c6ce4cb313b175ade641a950f5",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/trie-router/node.ts",
@@ -3546,7 +3546,7 @@
       "sha256": "3044a064381a692c3ea6d339910bd0e5eb6cf3394ed77155dc2f0373e9f71645",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/router/trie-router/router.ts",
@@ -3573,7 +3573,7 @@
       "sha256": "d7d03e6ab394fd923745c6ee3e42fd332f2770d9b5f71ff2285bcc5605633de3",
       "fanIn": 0,
       "fanOut": 10,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/types.ts",
@@ -3582,7 +3582,7 @@
       "sha256": "0872319d2f7cc09035137c53c9974da3a90b7ee8ec4412a93848ede901a76fd0",
       "fanIn": 63,
       "fanOut": 5,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/accept.test.ts",
@@ -3591,7 +3591,7 @@
       "sha256": "32b863a050d2fca277f67c21df5eaba6af30fc9d0257e9a0e903f06ea2e99a21",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/accept.ts",
@@ -3600,7 +3600,7 @@
       "sha256": "2c0fd9ccb1399a3ebc2f7c870b2118d9457b62f7eee35f609d7981977f435dfc",
       "fanIn": 6,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/basic-auth.test.ts",
@@ -3609,7 +3609,7 @@
       "sha256": "5a29537601bfe5f9711de3b834900378008e5ed1e1714313d282149689494dd9",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/basic-auth.ts",
@@ -3618,7 +3618,7 @@
       "sha256": "5838a4e7089a70ac0da0aae35b332646b686b02d40cbc0bbff5590701d163510",
       "fanIn": 2,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/body.test.ts",
@@ -3627,7 +3627,7 @@
       "sha256": "1f6877165f80aabe9f350e94012d6a70d7cf7a398c1fc72b421cc6557c58dc74",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/body.ts",
@@ -3636,7 +3636,7 @@
       "sha256": "3a23fd8d7bd1c8aeb62c420d64059826b4d6a879ffdedf0282e391685f92e156",
       "fanIn": 4,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/buffer.test.ts",
@@ -3645,7 +3645,7 @@
       "sha256": "1d07a2c290f2f50fb521cab78b22fd02bf8447e48a81f8dd51cea3431ed26773",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/buffer.ts",
@@ -3654,7 +3654,7 @@
       "sha256": "2c6b8e7e56234e8a2660b80d6ffc71dd56e6a3bd0ec45147f9d333c70401a4f9",
       "fanIn": 5,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/color.test.ts",
@@ -3663,7 +3663,7 @@
       "sha256": "c34d3b95526ee522afcb82ad01767c1679915b442e920d496afa5235e51244ab",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/color.ts",
@@ -3672,7 +3672,7 @@
       "sha256": "48f18beb7e38cf8a172be4258e1f37fd8ba9eede0316e9eb455847fdabbf6ffc",
       "fanIn": 4,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/compress.ts",
@@ -3681,7 +3681,7 @@
       "sha256": "e730278ec198d7627787f55d7f00d5b90bd9ce0e5c7543a5568a42084c6451a2",
       "fanIn": 2,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/concurrent.test.ts",
@@ -3690,7 +3690,7 @@
       "sha256": "969163a7a7d503caa522664bed6d79afe4f04b149df8337979e1f617560e725a",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/concurrent.ts",
@@ -3699,7 +3699,7 @@
       "sha256": "64ffff2eae843974a1673e881e9895241cf02259bb38cb0793d308423307e1ba",
       "fanIn": 2,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/constants.ts",
@@ -3708,7 +3708,7 @@
       "sha256": "998c2de331bc0fab885e4f602ba387fc9e65a8b9c4b2d07d373199d2506e2128",
       "fanIn": 2,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/cookie.test.ts",
@@ -3717,7 +3717,7 @@
       "sha256": "5d2e6fbdf24cb8fc1b3b0db2750af2320942d146696d5f2a74bc1891a752d27b",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/cookie.ts",
@@ -3726,7 +3726,7 @@
       "sha256": "84b371e31c191b2f672fd9707929c3da44d106cfb3aeed9ff9c2833d1bf00722",
       "fanIn": 6,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/crypto.test.ts",
@@ -3735,7 +3735,7 @@
       "sha256": "8f822eef56e2f05a3fcf12aa70c05ddd935537536b704b0fc8709ce3b51124ec",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/crypto.ts",
@@ -3744,7 +3744,7 @@
       "sha256": "5d95392842f60dfbf393703361b39db3cb6ebb605104922b8efdeba3ba0c5d93",
       "fanIn": 3,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/encode.test.ts",
@@ -3753,7 +3753,7 @@
       "sha256": "d21fe515f5fb7b6f468185b305b7bdb8447080a26cd9233976e76663912bac62",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/encode.ts",
@@ -3762,7 +3762,7 @@
       "sha256": "2919040203c3481abf0150dec1cd50ac4d146b7b4d2147d755b69d3470b237ee",
       "fanIn": 11,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/filepath.test.ts",
@@ -3771,7 +3771,7 @@
       "sha256": "b6e78430507661c6d6a6871fa5a3f2f060a6a273f4ad84767119a125008a7495",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/filepath.ts",
@@ -3780,7 +3780,7 @@
       "sha256": "e4b531782f90b1f89848c9159cc7cd226089c1f61901a5925b68ed5d6a8a64fd",
       "fanIn": 1,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/handler.ts",
@@ -3789,7 +3789,7 @@
       "sha256": "60cc7e271f3086c1d4264a74e571797d3547bd37d055779c7077f3a7380acfd1",
       "fanIn": 2,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/headers.ts",
@@ -3798,7 +3798,7 @@
       "sha256": "edb6ce9ae7887a7909231d96d56a87f34ca32f9fde4799a3e28534c48757ea1f",
       "fanIn": 6,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/html.test.ts",
@@ -3807,7 +3807,7 @@
       "sha256": "83db2a4e6aff27dffd51c65e04b2f34a22f3aabee9d4856d0bf9005fbd2218c2",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/html.ts",
@@ -3816,7 +3816,7 @@
       "sha256": "30bae1ec85c34f2fab823496c6159723d1ffb67b7436cb5d7819ab3b81cdcd06",
       "fanIn": 21,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/http-status.ts",
@@ -3825,7 +3825,7 @@
       "sha256": "3ece8f7d568f09f0344e9607a20835f2bd4bc925231ed6b74dafa268fd8f8634",
       "fanIn": 12,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/ipaddr.test.ts",
@@ -3834,7 +3834,7 @@
       "sha256": "bcf7933293745d89f35fbc27441c43da5ba64693b26f9fe42289949d2d919c8f",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/ipaddr.ts",
@@ -3843,7 +3843,7 @@
       "sha256": "a8633909e453419294386e794f1a011ae08badbc682e0ce01d8039fc5621ffba",
       "fanIn": 2,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/jwt/index.ts",
@@ -3852,7 +3852,7 @@
       "sha256": "e8c011e6e8c3f07c2bf8a5f6954970ea95035ea8e22a2e0cca5adedb6d06dbbc",
       "fanIn": 3,
       "fanOut": 1,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/jwt/jwa.test.ts",
@@ -3861,7 +3861,7 @@
       "sha256": "04332df18a0a5654fcd4c4bf0a17606fc07fed481158635675ec60e962f7e82d",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/jwt/jwa.ts",
@@ -3888,7 +3888,7 @@
       "sha256": "0b14239292737c1fc741c2f49c63f535c65cb96c35c245e24dc4641e98838693",
       "fanIn": 0,
       "fanOut": 6,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/jwt/jwt.ts",
@@ -3924,7 +3924,7 @@
       "sha256": "9b4948d4fd8880c890fcd796ba9f3ba8ae17ff965cc8ddbffd4cb1b7c041d852",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/mime.ts",
@@ -3933,7 +3933,7 @@
       "sha256": "9e78a0d03c65e71785f075af452b4237fa7f9005563240ea8bf0bb2e9567ca2a",
       "fanIn": 5,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/mount.test.ts",
@@ -3942,7 +3942,7 @@
       "sha256": "6bf8aebc6db5c23d91bf067722043d51e64272858b55d2611cc119800e5a606d",
       "fanIn": 0,
       "fanOut": 4,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/mount.ts",
@@ -3951,7 +3951,7 @@
       "sha256": "b234c9ecbff935ea505484685b032a01f4a8ab98f54b0233104b49cf6b7ec45d",
       "fanIn": 2,
       "fanOut": 4,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/stream.test.ts",
@@ -3960,7 +3960,7 @@
       "sha256": "c74d9c64bed30a9ea3480a801c25550a23140e52eb90a6de98d18adfd7b99469",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/stream.ts",
@@ -3969,7 +3969,7 @@
       "sha256": "bd2a633735982069b5320167aa96e8b3923302404b725cb9fee68f35726ae3ce",
       "fanIn": 4,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/types.test.ts",
@@ -3978,7 +3978,7 @@
       "sha256": "6834eaa58613db3cece659dda6cdaaea0fb5a269c247fec8767ee15d0075f01b",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/types.ts",
@@ -3987,7 +3987,7 @@
       "sha256": "ee2b1d4461685c36111cfc1003f6cf4121a0128513165338fb7ab4d704d19035",
       "fanIn": 16,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/utils/url.test.ts",
@@ -3996,7 +3996,7 @@
       "sha256": "8954f3d218c0eba6bd25d735381da226aa64f686e7ff64d1dd39c7713d9f8e5d",
       "fanIn": 0,
       "fanOut": 2,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/utils/url.ts",
@@ -4005,7 +4005,7 @@
       "sha256": "9766e1fa7e55bf3076ccb422254c14d51b54aa74047d3f2d3293b333442f84c2",
       "fanIn": 16,
       "fanOut": 0,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/validator/index.ts",
@@ -4014,7 +4014,7 @@
       "sha256": "b94b095cb679e4282fd0415b276fe19f5c9d4aa5d4baf631fc1b4acd4538dd54",
       "fanIn": 3,
       "fanOut": 2,
-      "role": null
+      "role": "package-entry"
     },
     {
       "path": "src/validator/utils.test.ts",
@@ -4023,7 +4023,7 @@
       "sha256": "2b3eb3bc25ae770aaa1e1f575822ad8c8b6fa68f6fd983a1d3b08e366013cac9",
       "fanIn": 0,
       "fanOut": 1,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/validator/utils.ts",
@@ -4041,7 +4041,7 @@
       "sha256": "763536dd8ed0238dd02e98c62959e57326c8d13934b223ee57eca60cb540e00c",
       "fanIn": 0,
       "fanOut": 8,
-      "role": null
+      "role": "test"
     },
     {
       "path": "src/validator/validator.ts",
@@ -4059,7 +4059,7 @@
       "sha256": "7cd0b0c8f2d78bb0e4eb70d1c46702fbcf9c4a2e7ff44ade0802cd885c2040b4",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     },
     {
       "path": "vitest.config.ts",
@@ -4068,7 +4068,7 @@
       "sha256": "e9698e0fe673dcd54e4e19692c65c4c0513f07cae1d4888140e57e7477fed03c",
       "fanIn": 0,
       "fanOut": 0,
-      "role": null
+      "role": "config"
     }
   ],
   "edges": [

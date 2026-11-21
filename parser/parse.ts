@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { ts } from "ts-morph";
-import { fallbackAdapter, type FrameworkAdapter } from "./adapter.ts";
+import { detectAdapter } from "./adapter.ts";
 import { compare, computeFan, dedupeEdges, type RawEdge } from "./graph.ts";
 import { createResolver } from "./resolve.ts";
 import type {
@@ -25,10 +25,7 @@ type FoundImport = {
 
 type ReadFile = { path: string; lines: number; sha256: string; imports: FoundImport[] };
 
-export function parseRepository(
-  directory: string,
-  adapter: FrameworkAdapter = fallbackAdapter,
-): ParseResult {
+export function parseRepository(directory: string): ParseResult {
   const root = realpathSync(directory);
   const walk = walkRepository(root);
   const skipped: SkippedFile[] = [...walk.skipped];
@@ -62,6 +59,17 @@ export function parseRepository(
     tsconfigs: walk.tsconfigs,
     manifests: walk.manifests,
   });
+  // The resolver reads some of the same manifests, so a broken one is reported once.
+  const adapterProblems: typeof problems = [];
+  const adapter = detectAdapter(
+    root,
+    walk.manifests,
+    new Set(read.map((file) => file.path)),
+    adapterProblems,
+  );
+  for (const problem of adapterProblems) {
+    if (!problems.some(({ path }) => path === problem.path)) problems.push(problem);
+  }
 
   const tally = {
     import: emptyTally(),

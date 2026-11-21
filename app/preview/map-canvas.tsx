@@ -22,6 +22,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { categoriesOf, fileType } from "@/lib/map/categories";
 import { foldModules } from "@/lib/map/fold";
 import {
   abovePort,
@@ -60,6 +61,10 @@ const ActionsContext = createContext<Actions | null>(null);
 // having to reconcile the whole graph.
 const HoverContext = createContext<Hovered>({ key: null, module: null });
 
+/** The active rail category. Null means nothing is filtered. */
+type Matching = { paths: ReadonlySet<string>; perFolder: ReadonlyMap<string, number> } | null;
+const MatchingContext = createContext<Matching>(null);
+
 function useActions() {
   const actions = use(ActionsContext);
   if (!actions) throw new Error("Map nodes must render inside MapCanvas");
@@ -89,12 +94,17 @@ function Fan({ fanIn, fanOut }: { fanIn: number; fanOut: number }) {
 }
 
 function Heading({ node }: { node: ViewNode }) {
+  const matching = use(MatchingContext);
+  const matched = matching?.perFolder.get(node.id) ?? 0;
+  // Folded nodes are narrow enough that the word would force them wider.
+  const total = node.open ? `${node.fileCount} files` : `${node.fileCount}f`;
   return (
     <>
       <span className="block truncate font-mono text-[11px] leading-4 font-medium">{node.label}</span>
       <span className="flex items-center justify-between gap-2 text-[10px] leading-4 text-muted">
-        {/* Folded nodes are narrow enough that the word would force them wider. */}
-        <span className="tabular-nums">{node.open ? `${node.fileCount} files` : `${node.fileCount}f`}</span>
+        <span className="tabular-nums">
+          {matching ? <><span className="font-medium text-foreground">{matched}</span> of {total}</> : total}
+        </span>
         <Fan fanIn={node.fanIn} fanOut={node.fanOut} />
       </span>
     </>
@@ -104,8 +114,10 @@ function Heading({ node }: { node: ViewNode }) {
 function FolderNode({ data: { node, focus } }: NodeProps<FolderFlowNode>) {
   const { openFolder, hover } = useActions();
   const hovered = use(HoverContext);
+  const matching = use(MatchingContext);
   const hot = hovered.key === node.id || hovered.module === node.id;
-  const dimmed = !hot && focus !== null && !focus.nodes.has(node.id);
+  const outsideCategory = matching !== null && !matching.perFolder.get(node.id);
+  const dimmed = !hot && (outsideCategory || (focus !== null && !focus.nodes.has(node.id)));
   return (
     // The backing stays opaque when dimmed so edges behind the node can't show through.
     <div className="relative size-full rounded-[2px] bg-background">
@@ -142,9 +154,15 @@ function OverflowLine({ count, word, lit, hot }: { count: number; word: string; 
 function PanelNode({ data: { node, focus } }: NodeProps<PanelFlowNode>) {
   const { closeFolder, selectRow, scrollFolder, hover } = useActions();
   const hovered = use(HoverContext);
+  const matching = use(MatchingContext);
   const hot = hovered.key === node.id || hovered.module === node.id;
-  const dimmed = !hot && focus !== null && !focus.nodes.has(node.id);
+  const outsideCategory = matching !== null && !matching.perFolder.get(node.id);
+  const dimmed = !hot && (outsideCategory || (focus !== null && !focus.nodes.has(node.id)));
   const wholePanel = focus === null || focus.selected === node.id;
+  // A panel with no matches is already dimmed as a whole, and dimming its rows
+  // again would multiply the opacity until they can't be read.
+  const rowOutside = (key: string) => matching !== null && !outsideCategory && !matching.paths.has(key);
+  const matchIn = (rows: ViewNode["files"]) => matching === null || rows.some((row) => matching.paths.has(row.key));
   const slots = Math.min(node.files.length, MAX_ROWS);
   const listTop = HEADER_HEIGHT + (node.overflows ? ROW_HEIGHT : 0);
   // A hovered file scrolled out of view lights the line that stands in for it.
@@ -213,7 +231,7 @@ function PanelNode({ data: { node, focus } }: NodeProps<PanelFlowNode>) {
             count={node.above}
             word="above"
             hot={hotAbove}
-            lit={wholePanel || (focus?.ports.has(abovePort(node.id)) ?? false)}
+            lit={(wholePanel || (focus?.ports.has(abovePort(node.id)) ?? false)) && matchIn(node.files.slice(0, node.offset))}
           />
         )}
 
@@ -241,7 +259,11 @@ function PanelNode({ data: { node, focus } }: NodeProps<PanelFlowNode>) {
                     hovered.key === row.key ? "bg-accent/15" : ""
                   } ${node.overflows ? "pr-4" : "pr-2"} ${
                     focus?.selected === row.key ? "bg-surface outline outline-1 -outline-offset-1 outline-accent" : ""
-                  } ${wholePanel || hovered.key === row.key || focus?.keys.has(row.key) ? "" : "opacity-20"}`}
+                  } ${
+                    hovered.key === row.key || ((wholePanel || focus?.keys.has(row.key)) && !rowOutside(row.key))
+                      ? ""
+                      : "opacity-20"
+                  }`}
                   style={{ height: ROW_HEIGHT }}
                 >
                   <span className="truncate font-mono text-[11px]">{row.label}</span>
@@ -257,7 +279,7 @@ function PanelNode({ data: { node, focus } }: NodeProps<PanelFlowNode>) {
             count={node.below}
             word="below"
             hot={hotBelow}
-            lit={wholePanel || (focus?.ports.has(belowPort(node.id)) ?? false)}
+            lit={(wholePanel || (focus?.ports.has(belowPort(node.id)) ?? false)) && matchIn(node.files.slice(node.offset + MAX_ROWS))}
           />
         )}
       </div>
@@ -293,8 +315,18 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
   const [offsets, setOffsets] = useState<ReadonlyMap<string, number>>(() => new Map());
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [category, setCategory] = useState<string | null>(null);
 
+  const categories = useMemo(() => categoriesOf(files), [files]);
   const folding = useMemo(() => foldModules(files), [files]);
+  const matching = useMemo<Matching>(() => {
+    if (category === null) return null;
+    const paths = new Set(files.filter((file) => fileType(file.path) === category).map((file) => file.path));
+    const perFolder = new Map(
+      folding.modules.map((module) => [module.id, module.files.filter((path) => paths.has(path)).length]),
+    );
+    return { paths, perFolder };
+  }, [category, files, folding]);
   const fileAt = useMemo(() => new Map(files.map((file) => [file.path, file])), [files]);
   const folderFiles = useMemo(
     () => new Map(folding.modules.map((module) => [module.id, module.files])),
@@ -395,11 +427,14 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
     const ordered = [...view.edges].sort(
       (a, b) => Number(focus?.edges.has(a.id) ?? false) - Number(focus?.edges.has(b.id) ?? false),
     );
+    // An edge key is a file, a folded folder, or an above/below line.
+    const inCategory = (key: string) =>
+      matching === null || matching.paths.has(key) || (matching.perFolder.get(key) ?? 0) > 0;
     return ordered.flatMap((edge) => {
       const direction = focus?.edges.get(edge.id);
       // Lines inside one panel would wrap around it, so only a selection shows them.
       if (edge.internal && !direction) return [];
-      const dimOpacity = focus ? 0.06 : 0.4;
+      const dimOpacity = focus || !inCategory(edge.sourceKey) || !inCategory(edge.targetKey) ? 0.06 : 0.4;
       return [
         {
           id: edge.id,
@@ -417,12 +452,34 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
         },
       ];
     });
-  }, [view.edges, focus, open]);
+  }, [view.edges, focus, open, matching]);
 
   return (
     <>
+    <aside aria-label="File categories" className="min-h-0 overflow-y-auto border-r border-border bg-surface">
+      <h2 className="flex h-8 items-center border-b border-border px-3 font-medium">Categories</h2>
+      <ul className="py-1">
+        {categories.map(({ name, count, colour }) => (
+          <li key={name}>
+            <button
+              type="button"
+              aria-pressed={category === name}
+              onClick={() => setCategory((current) => (current === name ? null : name))}
+              className={`flex h-6 w-full items-center gap-2 px-3 text-left ${
+                category === name ? "bg-background outline outline-1 -outline-offset-1 outline-accent" : "hover:bg-background"
+              }`}
+            >
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-[1px]" style={{ background: colour }} />
+              <span className="min-w-0 flex-1 truncate font-mono text-[11px]">{name}</span>
+              <span className="font-mono text-[11px] text-muted tabular-nums">{count}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </aside>
     <ActionsContext value={actions}>
     <HoverContext value={hoverValue}>
+    <MatchingContext value={matching}>
     <main aria-label="Dependency map" className="min-h-0 min-w-0 bg-background">
       <div ref={container} className="size-full">
         <ReactFlow
@@ -445,6 +502,7 @@ function Canvas({ repository, adapter, files, edges }: MapCanvasProps) {
         />
       </div>
     </main>
+    </MatchingContext>
     </HoverContext>
     </ActionsContext>
     <DetailPane

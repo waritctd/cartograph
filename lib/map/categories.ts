@@ -5,7 +5,7 @@ export type Category = { name: string; count: number; colour: string };
 const HUES = ["var(--kind-1)", "var(--kind-2)", "var(--kind-3)", "var(--kind-4)", "var(--kind-5)"];
 const NO_HUE = "var(--muted)";
 
-const fileType = (path: string) => /\.[^./]+$/.exec(path)?.[0] ?? "No extension";
+export const fileType = (path: string) => /\.[^./]+$/.exec(path)?.[0] ?? "No extension";
 
 /** Groups by file extension, the one kind every parsed path states for itself. */
 export function categoriesOf(files: readonly ParsedFile[]): Category[] {
