@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../lib/database.types.ts";
+import { assignRoles } from "../lib/ai/roles.ts";
 import { STALE_AFTER_MS, type Stage } from "../lib/progress.ts";
 import { parseRepository } from "../parser/parse.ts";
 import { walkRepository } from "../parser/walk.ts";
@@ -11,7 +12,7 @@ import { fetchRepository, parseRepoUrl, type RepoRef } from "./fetch.ts";
 
 // The secret key because a run outlives a Clerk session token. It bypasses
 // row-level security, so callers must establish which organization is acting.
-function createPipelineClient() {
+export function createPipelineClient() {
   const key = process.env.SUPABASE_SECRET_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!key || !url) throw new Error("SUPABASE_SECRET_KEY and NEXT_PUBLIC_SUPABASE_URL are required");
@@ -94,7 +95,7 @@ export async function executeAnalysis(analysisId: string, runId: string) {
   try {
     const { data } = await db
       .from("analyses")
-      .select("projects(repo_url)")
+      .select("org_id, projects(repo_url)")
       .eq("id", analysisId)
       .single()
       .throwOnError();
@@ -112,6 +113,9 @@ export async function executeAnalysis(analysisId: string, runId: string) {
     await db
       .rpc("store_analysis", { p_analysis_id: analysisId, p_run_id: runId, p_commit_sha: commitSha, p_result: result })
       .throwOnError();
+
+    // After the store, so a labelling problem can never cost the analysis its graph.
+    await assignRoles(db, { orgId: data.org_id, analysisId, runId, directory }, result.files);
   } catch (error) {
     await db
       .from("analyses")

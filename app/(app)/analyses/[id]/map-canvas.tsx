@@ -312,9 +312,18 @@ function fitted(bounds: Bounds, width: number, height: number, maxZoom: number) 
   };
 }
 
-type MapCanvasProps = { repository: string; adapter: string; files: ParsedFile[]; edges: Edge[]; routes: Route[] };
+type MapCanvasProps = {
+  analysisId: string;
+  aiRoles: Readonly<Record<string, string>>;
+  tracing: boolean;
+  repository: string;
+  adapter: string;
+  files: ParsedFile[];
+  edges: Edge[];
+  routes: Route[];
+};
 
-function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
+function Canvas({ analysisId, aiRoles, tracing, repository, adapter, files, edges, routes }: MapCanvasProps) {
   const { getViewport, setViewport } = useReactFlow<FolderFlowNode | PanelFlowNode>();
   const container = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
@@ -548,6 +557,9 @@ function Canvas({ repository, adapter, files, edges, routes }: MapCanvasProps) {
     </HoverContext>
     </ActionsContext>
     <DetailPane
+      analysisId={analysisId}
+      aiRoles={aiRoles}
+      tracing={tracing}
       repository={repository}
       adapter={adapter}
       routeCount={routes.length}

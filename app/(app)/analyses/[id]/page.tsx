@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { tracingEnabled } from "@/lib/ai/client";
 import { getAnalysis, getAnalysisGraph } from "@/lib/analyses";
 import { progressFromRow } from "@/lib/progress";
 import { rerunAnalysis } from "../../actions";
@@ -20,7 +21,16 @@ async function Explorer({ id, repository }: { id: string; repository: string }) 
       ) : (
         /* Column widths are fixed so later phases fill the shell without moving it. */
         <div className="grid min-h-0 flex-1 grid-cols-[176px_minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] overflow-hidden">
-          <MapCanvas repository={repository} adapter={graph.adapter} files={graph.files} edges={graph.edges} routes={graph.routes} />
+          <MapCanvas
+            analysisId={id}
+            aiRoles={graph.aiRoles}
+            tracing={tracingEnabled()}
+            repository={repository}
+            adapter={graph.adapter}
+            files={graph.files}
+            edges={graph.edges}
+            routes={graph.routes}
+          />
         </div>
       )}
     </>
@@ -51,6 +61,9 @@ async function Analysis({ params }: { params: PageProps<"/analyses/[id]">["param
           )}
         </div>
       </div>
+      {complete && analysis.message && (
+        <p className="shrink-0 border-b border-border px-3 py-1 text-[11px] text-muted">{analysis.message}</p>
+      )}
       {complete ? (
         <Explorer id={analysis.id} repository={repository} />
       ) : (
