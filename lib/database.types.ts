@@ -56,6 +56,20 @@ export type Database = {
           },
         ];
       };
+      ai_cache: {
+        Row: { content: string; created_at: string; key: string; kind: string; model: string; org_id: string };
+        Insert: { content: string; created_at?: string; key: string; kind: string; model: string; org_id: string };
+        Update: { content?: string; created_at?: string; key?: string; kind?: string; model?: string; org_id?: string };
+        Relationships: [
+          {
+            foreignKeyName: "ai_cache_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       explanations: {
         Row: { analysis_id: string; content: string; created_at: string; file_id: string; id: string; org_id: string };
         Insert: { analysis_id: string; content: string; created_at?: string; file_id: string; id?: string; org_id: string };
@@ -187,6 +201,10 @@ export type Database = {
       get_analysis_graph: {
         Args: { p_analysis_id: string };
         Returns: Json;
+      };
+      store_ai_roles: {
+        Args: { p_analysis_id: string; p_run_id: string; p_roles: Json };
+        Returns: undefined;
       };
       store_analysis: {
         Args: { p_analysis_id: string; p_run_id: string; p_commit_sha: string; p_result: Json };

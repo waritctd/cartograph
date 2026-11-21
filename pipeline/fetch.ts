@@ -31,7 +31,7 @@ export function parseRepoUrl(input: string): RepoRef {
 }
 
 /** Unauthenticated on purpose: no repository scope, no stored token. */
-async function resolveHeadCommit({ owner, repo }: RepoRef): Promise<string> {
+export async function resolveHeadCommit({ owner, repo }: RepoRef): Promise<string> {
   const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits/HEAD`, {
     headers: { Accept: "application/vnd.github.sha" },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -45,6 +45,17 @@ async function resolveHeadCommit({ owner, repo }: RepoRef): Promise<string> {
   const sha = (await response.text()).trim();
   if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`GitHub returned an invalid commit for ${owner}/${repo}`);
   return sha;
+}
+
+/** Null when the path does not exist at that commit. */
+export async function fetchFileAt({ owner, repo }: RepoRef, sha: string, path: string): Promise<Buffer | null> {
+  const encoded = path.split("/").map(encodeURIComponent).join("/");
+  const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${encoded}`, {
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`GitHub returned ${response.status} for ${path}`);
+  return Buffer.from(await response.arrayBuffer());
 }
 
 function limitBytes(max: number) {

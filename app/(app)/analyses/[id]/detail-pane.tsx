@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { categoriesWithin, type Category } from "@/lib/map/categories";
 import { neighboursOf, summarise, type FileNeighbours } from "@/lib/map/details";
 import { findInsights, INSIGHT_SENTENCES, reach, type Direction } from "@/lib/map/insights";
 import type { Edge, ParsedFile } from "@/parser/result";
+import { explain, freshnessOf } from "./explain-actions";
+import { Explanation, type ExplanationEntry } from "./explanation";
 
 type Tab = "structure" | "explanation";
 
@@ -16,6 +18,10 @@ type Links = {
 };
 
 type DetailPaneProps = Links & {
+  analysisId: string;
+  aiRoles: Readonly<Record<string, string>>;
+  tracing: boolean;
+  onRevealFile: (path: string) => void;
   repository: string;
   adapter: string;
   routeCount: number;
@@ -264,6 +270,7 @@ function Insights({ files, edges, links }: { files: ParsedFile[]; edges: Edge[];
 
 function FileStructure({
   file,
+  aiRole,
   category,
   imports,
   importedBy,
@@ -271,6 +278,7 @@ function FileStructure({
   links,
 }: {
   file: ParsedFile;
+  aiRole: string | undefined;
   category: Category;
   imports: string[];
   importedBy: string[];
@@ -282,6 +290,7 @@ function FileStructure({
       <Facts
         rows={[
           ["Kind", <Kind key="kind" category={category} />],
+          ...(file.role || aiRole ? [["Role", file.role ?? `${aiRole} (AI label)`] as [string, ReactNode]] : []),
           ["Lines", file.lines],
         ]}
       />
@@ -340,12 +349,41 @@ function Tabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
   );
 }
 
+const NO_EXPLANATION: ExplanationEntry = { text: null, error: null, pending: false, freshness: null };
+
 export function DetailPane(props: DetailPaneProps) {
-  const { repository, adapter, routeCount, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
+  const { analysisId, aiRoles, tracing, onRevealFile, repository, adapter, routeCount, files, edges, fileAt, folderFiles, selected, hovered, moduleAt, onHover, onSelectFile } = props;
   // Lives here rather than per selection, so the open tab survives changing it.
   const [tab, setTab] = useState<Tab>("structure");
+  // Keyed by target for the same reason: coming back shows what was fetched.
+  const [entries, setEntries] = useState<Readonly<Record<string, ExplanationEntry>>>({});
   const neighbours = useMemo(() => neighboursOf(files, edges), [files, edges]);
   const links: Links = { hovered, moduleAt, onHover, onSelectFile };
+  const isPath = useCallback((path: string) => fileAt.has(path), [fileAt]);
+
+  const runExplain = async (target: string) => {
+    const patch = (change: Partial<ExplanationEntry>) =>
+      setEntries((current) => ({
+        ...current,
+        [target]: { ...NO_EXPLANATION, ...current[target], ...change },
+      }));
+    patch({ pending: true, error: null });
+    // In sequence: the text must not wait on GitHub, and actions queue anyway.
+    // The actions report their own failures, so a rejection here means the request itself failed.
+    try {
+      const result = await explain(analysisId, target);
+      patch(result.ok ? { text: result.text, pending: false } : { error: result.error, pending: false });
+      if (!result.ok) return;
+    } catch {
+      patch({ error: "The request failed. Try again.", pending: false });
+      return;
+    }
+    try {
+      patch({ freshness: await freshnessOf(analysisId, target) });
+    } catch {
+      patch({ freshness: { state: "unknown", reason: "the request failed" } });
+    }
+  };
 
   const file = selected === null ? undefined : fileAt.get(selected);
   const folder = selected === null ? undefined : folderFiles.get(selected);
@@ -355,7 +393,7 @@ export function DetailPane(props: DetailPaneProps) {
   if (file) {
     const { imports, importedBy } = neighbours.get(file.path) ?? { imports: [], importedBy: [] };
     const [category] = categoriesWithin(files, [file]);
-    structure = <FileStructure file={file} category={category} imports={imports} importedBy={importedBy} neighbours={neighbours} links={links} />;
+    structure = <FileStructure file={file} aiRole={aiRoles[file.path]} category={category} imports={imports} importedBy={importedBy} neighbours={neighbours} links={links} />;
   } else if (folder) {
     const inside = folder.flatMap((path) => fileAt.get(path) ?? []);
     structure = <FolderStructure count={inside.length} categories={categoriesWithin(files, inside)} />;
@@ -375,7 +413,15 @@ export function DetailPane(props: DetailPaneProps) {
             {tab === "structure" ? (
               structure
             ) : (
-              <p className="px-3 py-3 text-muted">No explanation has been written for this {subject}.</p>
+              <Explanation
+                analysisId={analysisId}
+                subject={subject}
+                entry={entries[selected]}
+                tracing={tracing}
+                isPath={isPath}
+                onExplain={() => void runExplain(selected)}
+                onSelectFile={onRevealFile}
+              />
             )}
           </div>
         </>

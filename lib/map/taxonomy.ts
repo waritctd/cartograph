@@ -60,6 +60,11 @@ const RAILS: Readonly<Record<string, readonly RailCategory[]>> = {
   react: [...REACT_LAYER, ...PLUMBING],
 };
 
+/** All a model may call a file. Never a role that decides routes or entry points. */
+export const AI_ROLES = ["service", "repository", "model", "util", "config", "component", "hook"] as const;
+export const isAiRole = (value: unknown): value is (typeof AI_ROLES)[number] =>
+  AI_ROLES.some((role) => role === value);
+
 export const railFor = (adapter: string) => RAILS[adapter] ?? PLUMBING;
 
 /** Files a tool or framework loads by itself, so having no importer is expected. */
