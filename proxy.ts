@@ -1,9 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// Everything except sign-in/up and the account-free preview is protected here,
-// so a signed-out document request is redirected (to
-// NEXT_PUBLIC_CLERK_SIGN_IN_URL) before any render.
-const isPublic = (path: string) => /^\/(sign-(in|up)|preview)(\/|$)/.test(path);
+// Everything except sign-in/up is protected here, so a signed-out document
+// request is redirected (to NEXT_PUBLIC_CLERK_SIGN_IN_URL) before any render.
+const isPublic = (path: string) => /^\/sign-(in|up)(\/|$)/.test(path);
 
 export default clerkMiddleware(async (auth, req) => {
   if (!isPublic(req.nextUrl.pathname)) await auth.protect();

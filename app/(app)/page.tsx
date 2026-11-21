@@ -1,27 +1,10 @@
 import { auth } from "@clerk/nextjs/server";
+import Link from "next/link";
 import { Suspense } from "react";
 import { listAnalyses } from "@/lib/analyses";
-
-// State is told apart by shape because colour is reserved for edge direction
-// and file kind.
-function StateGlyph({ state }: { state: string }) {
-  return (
-    <svg viewBox="0 0 10 10" aria-hidden="true" className="size-2.5 shrink-0">
-      <circle
-        cx="5"
-        cy="5"
-        r="4"
-        fill={state === "complete" ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-      {state === "running" && <path d="M5 1a4 4 0 0 1 0 8z" fill="currentColor" />}
-      {state === "failed" && (
-        <path d="M3.4 3.4l3.2 3.2m0-3.2L3.4 6.6" stroke="currentColor" strokeWidth="1.25" />
-      )}
-    </svg>
-  );
-}
+import { progressFromRow } from "@/lib/progress";
+import { AnalysisState } from "./analysis-state";
+import { AnalyzeForm } from "./analyze-form";
 
 // orgId comes from the session token, so no Clerk API call and it is in the
 // server HTML. It is only displayed; the policy decides which rows come back.
@@ -43,6 +26,7 @@ async function Dashboard() {
         </h1>
         <code className="truncate font-mono text-[11px] text-muted">{orgId}</code>
       </div>
+      <AnalyzeForm />
       {analyses.length === 0 ? (
         <div className="px-3 py-6">
           <p className="font-medium">No analyses yet</p>
@@ -64,13 +48,12 @@ async function Dashboard() {
               {analyses.map((analysis) => (
                 <tr key={analysis.id} className="border-b border-border">
                   <td className="h-7 px-3 font-mono">
-                    {analysis.projects.repo_url.replace("https://github.com/", "")}
+                    <Link href={`/analyses/${analysis.id}`}>
+                      {analysis.projects.repo_url.replace("https://github.com/", "")}
+                    </Link>
                   </td>
                   <td className="h-7 px-3">
-                    <span className="flex items-center gap-1.5">
-                      <StateGlyph state={analysis.status} />
-                      {analysis.status}
-                    </span>
+                    <AnalysisState id={analysis.id} initial={progressFromRow(analysis)} />
                   </td>
                   <td className="h-7 px-3 text-right font-mono text-muted tabular-nums">
                     {new Date(analysis.created_at).toISOString().slice(0, 16).replace("T", " ")}

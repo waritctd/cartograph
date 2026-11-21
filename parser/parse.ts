@@ -13,7 +13,7 @@ import type {
   SkippedFile,
   UnresolvedImport,
 } from "./result.ts";
-import { walkRepository } from "./walk.ts";
+import { walkRepository, type Walk } from "./walk.ts";
 
 type FoundImport = {
   specifier: string;
@@ -25,9 +25,10 @@ type FoundImport = {
 
 type ReadFile = { path: string; lines: number; sha256: string; imports: FoundImport[] };
 
-export function parseRepository(directory: string): ParseResult {
+/** Pass a walk of the same directory to report file selection as its own step. */
+export function parseRepository(directory: string, existingWalk?: Walk): ParseResult {
   const root = realpathSync(directory);
-  const walk = walkRepository(root);
+  const walk = existingWalk ?? walkRepository(root);
   const skipped: SkippedFile[] = [...walk.skipped];
   const read: ReadFile[] = [];
 
