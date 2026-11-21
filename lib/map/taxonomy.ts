@@ -47,6 +47,16 @@ const RAILS: Readonly<Record<string, readonly RailCategory[]>> = {
     { name: "Decorators", roles: ["decorator"] },
     ...PLUMBING,
   ],
+  express: [
+    { name: "Routers", roles: ["router"] },
+    { name: "Controllers", roles: ["controller"] },
+    { name: "Middleware", roles: ["middleware"] },
+    { name: "Services", roles: ["service"] },
+    { name: "Repositories", roles: ["repository"] },
+    { name: "Models", roles: ["model"] },
+    { name: "Validators", roles: ["validator"] },
+    ...PLUMBING,
+  ],
   react: [...REACT_LAYER, ...PLUMBING],
 };
 

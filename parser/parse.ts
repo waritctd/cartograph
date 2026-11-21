@@ -29,6 +29,7 @@ type ReadFile = {
   lines: number;
   sha256: string;
   imports: FoundImport[];
+  commonjsExports: string[];
   role: string | null;
   roleUnits: number;
 };
@@ -62,7 +63,7 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
       path,
       lines: countLines(text),
       sha256: createHash("sha256").update(content).digest("hex"),
-      imports: extractImports(source),
+      ...extractModuleFacts(source),
       role: classified?.role ?? null,
       roleUnits: classified?.units ?? 0,
     });
@@ -84,6 +85,7 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
     import: emptyTally(),
     reexport: emptyTally(),
     dynamic: emptyTally(),
+    require: emptyTally(),
   } satisfies Record<ImportKind, ImportTally>;
   const excluded: Record<ExcludedReason, number> = {
     "unsupported-extension": 0,
@@ -104,7 +106,10 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
       counts.seen += 1;
       const resolution = found.literal
         ? resolveImport(specifier, file.path)
-        : ({ outcome: "unresolved", reason: "non-literal-dynamic-import" } as const);
+        : ({
+            outcome: "unresolved",
+            reason: kind === "require" ? "non-literal-require" : "non-literal-dynamic-import",
+          } as const);
       counts[resolution.outcome] += 1;
       if (resolution.outcome === "resolved") {
         rawEdges.push({ source: file.path, target: resolution.target, kind, typeOnly });
@@ -124,7 +129,7 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
     version: 1,
     adapter: adapter.name,
     files: read
-      .map(({ path, lines, sha256, role, roleUnits }) => ({
+      .map(({ path, lines, sha256, role, roleUnits, commonjsExports }) => ({
         path,
         module: moduleOf(path),
         lines,
@@ -133,6 +138,7 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
         fanOut: fan.get(path)?.fanOut ?? 0,
         role,
         roleUnits,
+        commonjsExports,
       }))
       .sort((a, b) => compare(a.path, b.path)),
     edges,
@@ -153,8 +159,9 @@ export function parseRepository(directory: string, existingWalk?: Walk): ParseRe
   };
 }
 
-function extractImports(source: ts.SourceFile): FoundImport[] {
+function extractModuleFacts(source: ts.SourceFile) {
   const found: FoundImport[] = [];
+  const exported = new Set<string>();
   const add = (node: ts.Node, specifier: ts.Node, kind: ImportKind, typeOnly: boolean) => {
     const literal = ts.isStringLiteralLike(specifier);
     found.push({
@@ -177,11 +184,86 @@ function extractImports(source: ts.SourceFile): FoundImport[] {
       node.arguments.length > 0
     ) {
       add(node, node.arguments[0], "dynamic", false);
+    } else if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "require" &&
+      node.arguments.length > 0 &&
+      !isShadowed(node, "require")
+    ) {
+      add(node, node.arguments[0], "require", false);
+    } else if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+    ) {
+      readCommonjsExport(node, exported);
     }
     ts.forEachChild(node, visit);
   };
   visit(source);
-  return found;
+  return { imports: found, commonjsExports: [...exported].sort(compare) };
+}
+
+const isModuleExports = (node: ts.Node) =>
+  ts.isPropertyAccessExpression(node) &&
+  ts.isIdentifier(node.expression) &&
+  node.expression.text === "module" &&
+  node.name.text === "exports" &&
+  !isShadowed(node, "module");
+
+const isExportsObject = (node: ts.Node) =>
+  isModuleExports(node) || (ts.isIdentifier(node) && node.text === "exports" && !isShadowed(node, "exports"));
+
+function readCommonjsExport({ left, right }: ts.BinaryExpression, exported: Set<string>) {
+  if (isModuleExports(left)) {
+    // Replacing the object discards anything attached to the old one.
+    exported.clear();
+    if (!ts.isObjectLiteralExpression(right)) return;
+    for (const property of right.properties) {
+      // A spread or computed key has no name readable from syntax.
+      if (property.name && (ts.isIdentifier(property.name) || ts.isStringLiteralLike(property.name))) {
+        exported.add(property.name.text);
+      }
+    }
+  } else if (ts.isPropertyAccessExpression(left) && isExportsObject(left.expression)) {
+    exported.add(left.name.text);
+  } else if (
+    ts.isElementAccessExpression(left) &&
+    isExportsObject(left.expression) &&
+    ts.isStringLiteralLike(left.argumentExpression)
+  ) {
+    exported.add(left.argumentExpression.text);
+  }
+}
+
+// A bundle's `function (require, module, exports)` is not Node's loader, so its
+// calls are not edges. `createRequire` is the real loader under a local name.
+function isShadowed(node: ts.Node, name: string) {
+  for (let scope = node.parent; scope; scope = scope.parent) {
+    if (ts.isFunctionLike(scope) && scope.parameters.some((p) => ts.isIdentifier(p.name) && p.name.text === name)) {
+      return true;
+    }
+    if ((ts.isBlock(scope) || ts.isSourceFile(scope) || ts.isModuleBlock(scope)) && scope.statements.some((s) => declares(s, name))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function declares(statement: ts.Statement, name: string) {
+  if (ts.isFunctionDeclaration(statement)) return statement.name?.text === name && statement.body !== undefined;
+  if (!ts.isVariableStatement(statement)) return false;
+  if (statement.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.DeclareKeyword)) return false;
+  return statement.declarationList.declarations.some(
+    ({ name: bound, initializer }) =>
+      ts.isIdentifier(bound) && bound.text === name && !isCreateRequire(initializer),
+  );
+}
+
+function isCreateRequire(node: ts.Expression | undefined) {
+  if (!node || !ts.isCallExpression(node)) return false;
+  const callee = node.expression;
+  return (ts.isPropertyAccessExpression(callee) ? callee.name.text : callee.getText()) === "createRequire";
 }
 
 function isTypeOnlyImport(node: ts.ImportDeclaration) {

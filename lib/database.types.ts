@@ -99,9 +99,9 @@ export type Database = {
         ];
       };
       files: {
-        Row: { analysis_id: string; fan_in: number; fan_out: number; id: string; lines: number; module: string; org_id: string; path: string; sha256: string };
-        Insert: { analysis_id: string; fan_in: number; fan_out: number; id?: string; lines: number; module: string; org_id: string; path: string; sha256: string };
-        Update: { analysis_id?: string; fan_in?: number; fan_out?: number; id?: string; lines?: number; module?: string; org_id?: string; path?: string; sha256?: string };
+        Row: { analysis_id: string; commonjs_exports: string[]; fan_in: number; fan_out: number; id: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Insert: { analysis_id: string; commonjs_exports?: string[]; fan_in: number; fan_out: number; id?: string; lines: number; module: string; org_id: string; path: string; sha256: string };
+        Update: { analysis_id?: string; commonjs_exports?: string[]; fan_in?: number; fan_out?: number; id?: string; lines?: number; module?: string; org_id?: string; path?: string; sha256?: string };
         Relationships: [
           {
             foreignKeyName: "files_org_id_analysis_id_fkey";

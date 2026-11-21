@@ -4,6 +4,7 @@ import { compare } from "../graph.ts";
 import { conditionTargets, field, readJson } from "../resolve.ts";
 import type { ConfigProblem, Route } from "../result.ts";
 import type { Classified, FrameworkDefinition } from "./framework.ts";
+import { express } from "./express.ts";
 import { nestjs } from "./nestjs.ts";
 import { nextjs } from "./nextjs.ts";
 import { react } from "./react.ts";
@@ -16,7 +17,8 @@ export type FrameworkAdapter = {
 };
 
 // First match wins. React is last because every Next.js app depends on it too.
-const DETECTION_ORDER: readonly FrameworkDefinition[] = [nextjs, nestjs, react];
+// Express follows the frameworks that can run on top of it.
+const DETECTION_ORDER: readonly FrameworkDefinition[] = [nextjs, nestjs, express, react];
 
 const TEST_FILE = /(?:\.(?:test|spec|e2e-spec)\.[^./]+$|(?:^|\/)__tests__\/)/;
 const CONFIG_FILE = /(?:^|\/)[^/]*\.config\.[^./]+$/;

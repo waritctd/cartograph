@@ -1,5 +1,5 @@
 import { compare } from "@/parser/graph";
-import { isParseResult, type ParseResult } from "@/parser/result";
+import { isParseResult, withRequireTally, type ParseResult } from "@/parser/result";
 import { createSupabaseServerClient } from "./supabase";
 
 // PostgREST caps a response at 1000 rows, so a larger graph has to be paged or
@@ -47,7 +47,7 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
     readAll(async (after) => {
       const { data } = await db
         .from("files")
-        .select("id, path, module, lines, sha256, fan_in, fan_out, file_roles(role, units)")
+        .select("id, path, module, lines, sha256, fan_in, fan_out, commonjs_exports, file_roles(role, units)")
         .eq("analysis_id", id)
         .gt("id", after)
         .order("id")
@@ -83,7 +83,7 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
   const result: unknown = {
     version: 1,
     adapter: analysis.adapter,
-    coverage: analysis.coverage,
+    coverage: withRequireTally(analysis.coverage),
     files: fileRows
       .map((file) => ({
         path: file.path,
@@ -94,6 +94,7 @@ export async function getAnalysisGraph(id: string): Promise<ParseResult> {
         fanOut: file.fan_out,
         role: file.file_roles?.role ?? null,
         roleUnits: file.file_roles?.units ?? 0,
+        commonjsExports: file.commonjs_exports,
       }))
       .sort((a, b) => compare(a.path, b.path)),
     edges: edgeRows
