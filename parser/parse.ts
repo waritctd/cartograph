@@ -287,14 +287,30 @@ const isCurrentFile = (node: ts.Expression | undefined) =>
 
 const NODE_MODULE = new Set(["module", "node:module"]);
 
-const isNodeModuleRequire = (node: ts.Node | undefined) =>
-  node !== undefined &&
-  ts.isCallExpression(node) &&
-  ts.isIdentifier(node.expression) &&
-  node.expression.text === "require" &&
-  node.arguments.length === 1 &&
-  ts.isStringLiteralLike(node.arguments[0]) &&
-  NODE_MODULE.has(node.arguments[0].text);
+const resolvingLoader = new WeakSet<ts.Node>();
+
+function isNodeModuleRequire(node: ts.Node | undefined) {
+  if (
+    !node ||
+    !ts.isCallExpression(node) ||
+    !ts.isIdentifier(node.expression) ||
+    node.expression.text !== "require" ||
+    node.arguments.length !== 1 ||
+    !ts.isStringLiteralLike(node.arguments[0]) ||
+    !NODE_MODULE.has(node.arguments[0].text)
+  ) {
+    return false;
+  }
+  // `var require = m.createRequire(x); var m = require("module")` defines itself,
+  // so a binding that depends on its own answer is not Node's loader.
+  if (resolvingLoader.has(node)) return false;
+  resolvingLoader.add(node);
+  try {
+    return loaderOf(node, "require") === "node";
+  } finally {
+    resolvingLoader.delete(node);
+  }
+}
 
 /** The file-level names that really are Node's `createRequire` or its module. */
 function nodeModuleBindings(source: ts.SourceFile) {
